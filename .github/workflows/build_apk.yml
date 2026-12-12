@@ -1,0 +1,108 @@
+name: Build Zarnegar APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+
+      - name: Install Android SDK 34
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager | head -n 1)
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          yes | "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Generate Android project structure
+        run: flutter create . --project-name zarnegar --org com.zarnegar.game --platforms android
+
+      - name: Set Persian app label
+        run: |
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p, encoding="utf-8").read()
+          s = s.replace("android:label=\"zarnegar\"", "android:label=\"زرنگار\"")
+          open(p, "w", encoding="utf-8").write(s)
+          '
+
+      - name: Apply custom app icon
+        run: |
+          if ! python3 -c "import PIL" 2>/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq python3-pil
+          fi
+          python3 -c '
+          import glob, os, shutil
+          from PIL import Image, ImageOps
+          imgs = []
+          for ext in ("png", "jpg", "jpeg", "webp", "PNG", "JPG", "JPEG", "WEBP"):
+              imgs.extend(glob.glob("*." + ext))
+          if imgs:
+              shutil.rmtree("android/app/src/main/res/mipmap-anydpi-v26", ignore_errors=True)
+              icon_path = sorted(imgs)[0]
+              img = Image.open(icon_path).convert("RGBA")
+              sizes = {"mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96, "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192}
+              for folder, size in sizes.items():
+                  out_dir = "android/app/src/main/res/" + folder
+                  os.makedirs(out_dir, exist_ok=True)
+                  ImageOps.fit(img, (size, size)).save(out_dir + "/ic_launcher.png", "PNG")
+              print("Icon applied:", icon_path)
+          '
+
+      - name: Configure Gradle for all plugins
+        run: |
+          echo "kotlin.jvm.target.validation.mode=ignore" >> android/gradle.properties
+          python3 -c '
+          p = "android/build.gradle"
+          s = open(p).read()
+          fix = """
+          subprojects {
+              afterEvaluate { Project proj ->
+                  if (proj.hasProperty("android")) {
+                      proj.android {
+                          compileSdkVersion 34
+                          compileOptions {
+                              sourceCompatibility JavaVersion.VERSION_17
+                              targetCompatibility JavaVersion.VERSION_17
+                          }
+                      }
+                  }
+                  proj.tasks.matching { it.class.name.contains("KotlinCompile") }.configureEach { t ->
+                      try { t.kotlinOptions.jvmTarget = "17" } catch (Exception ignored) {}
+                  }
+              }
+          }
+          """
+          s = s.replace("subprojects {", fix + "\nsubprojects {", 1)
+          open(p, "w").write(s)
+          '
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Release APK
+        run: flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zarnegar-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
