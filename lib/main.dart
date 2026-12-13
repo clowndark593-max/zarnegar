@@ -17,22 +17,32 @@ void main() {
   runApp(const ZarnegarApp());
 }
 
-// پالت رنگی شاد، گرم و سه‌بعدی (ست با آیکون سیمرغ زرنگار)
+// پالت رنگی گرم و اصیل (دفتر کاهی، چوب گردو، برنز کهنه و فرش ایرانی)
 class ZarColors {
-  static const Color tealDeep = Color(0xFF0A5463);
-  static const Color tealMid = Color(0xFF127C8C);
-  static const Color tealBright = Color(0xFF1FA6B5);
-  static const Color sunGlow = Color(0xFFFFEFA8);
-  static const Color goldBright = Color(0xFFFFDF5D);
-  static const Color gold = Color(0xFFFFB703);
-  static const Color goldDeep = Color(0xFFC97A00);
-  static const Color outlineBrown = Color(0xFF3E2416);
-  static const Color tileIvory = Color(0xFFFFFAF0);
-  static const Color tileShadow = Color(0xFFD6BE96);
-  static const Color bubbleCream = Color(0xFFFFF8E6);
-  static const Color coral = Color(0xFFFF6B57);
-  static const Color mint = Color(0xFF28E0A0);
-  static const Color jewelBlue = Color(0xFF36D1DC);
+  static const Color deskDark = Color(0xFF1E130B);
+  static const Color rugCrimson = Color(0xFF6B1E1A);
+  static const Color rugTeal = Color(0xFF194542);
+  static const Color woodLight = Color(0xFF8C5A32);
+  static const Color woodMid = Color(0xFF5D371B);
+  static const Color woodDark = Color(0xFF351D0D);
+  static const Color woodFrame = Color(0xFF261409);
+  static const Color bronzeLight = Color(0xFFE0B06A);
+  static const Color bronzeMid = Color(0xFFA87236);
+  static const Color bronzeDark = Color(0xFF5E3916);
+  static const Color paperLight = Color(0xFFF3E6CE);
+  static const Color paperMid = Color(0xFFE5D2B2);
+  static const Color paperEdge = Color(0xFFCBB18B);
+  static const Color slotTan = Color(0xFFCBB28D);
+  static const Color slotSolved = Color(0xFFDEC8A4);
+  static const Color cardCream = Color(0xFFFBF3E0);
+  static const Color cardBorder = Color(0xFFD2B27C);
+  static const Color ink = Color(0xFF23160D);
+  static const Color goldBright = Color(0xFFFFD66B);
+  static const Color gold = Color(0xFFE8A42C);
+  static const Color goldDark = Color(0xFFA66810);
+  static const Color leafGreen = Color(0xFF64B83A);
+  static const Color leafGreenDark = Color(0xFF3A7D1E);
+  static const Color alertRed = Color(0xFFC94A38);
 }
 
 class ZarnegarApp extends StatelessWidget {
@@ -46,11 +56,11 @@ class ZarnegarApp extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         fontFamily: 'Vazirmatn',
-        scaffoldBackgroundColor: ZarColors.tealDeep,
+        scaffoldBackgroundColor: ZarColors.deskDark,
         colorScheme: const ColorScheme.dark(
           primary: ZarColors.gold,
-          secondary: ZarColors.mint,
-          surface: ZarColors.tealMid,
+          secondary: ZarColors.leafGreen,
+          surface: ZarColors.woodDark,
         ),
         useMaterial3: true,
       ),
@@ -66,14 +76,14 @@ class ZarnegarApp extends StatelessWidget {
 }
 
 // ============================================================
-// موتور صوتی بازی (افکت‌های پلکانی + موزیک پس‌زمینه + ذخیره تنظیمات)
+// موتور صوتی کامل (صدا برای همه آیتم‌ها + موزیک آرامش‌بخش)
 // ============================================================
 class SoundManager extends ChangeNotifier {
   SoundManager._();
   static final SoundManager instance = SoundManager._();
 
   final AudioPlayer _bgmPlayer = AudioPlayer();
-  final List<AudioPlayer> _sfxPool = List.generate(4, (_) => AudioPlayer());
+  final List<AudioPlayer> _sfxPool = List.generate(6, (_) => AudioPlayer());
   int _poolIdx = 0;
 
   bool sfxEnabled = true;
@@ -103,7 +113,7 @@ class SoundManager extends ChangeNotifier {
         await p.setReleaseMode(ReleaseMode.stop);
       }
       await _bgmPlayer.setReleaseMode(ReleaseMode.loop);
-      await _bgmPlayer.setVolume(0.28);
+      await _bgmPlayer.setVolume(0.24);
     } catch (_) {}
 
     if (musicEnabled) {
@@ -166,16 +176,21 @@ class SoundManager extends ChangeNotifier {
   }
 
   void playNote(int step) => _playSfx('note_${step.clamp(0, 6)}.wav', volume: 0.78);
-  void playClick() => _playSfx('click.wav', volume: 0.65);
+  void playClick() => _playSfx('click.wav', volume: 0.70);
+  void playShuffle() => _playSfx('shuffle.wav', volume: 0.84);
+  void playTick() => _playSfx('tick.wav', volume: 0.64);
+  void playPooch() => _playSfx('pooch.wav', volume: 0.82);
+  void playHint() => _playSfx('hint.wav', volume: 0.86);
+  void playMagic() => _playSfx('magic.wav', volume: 0.88);
   void playWordOk() => _playSfx('word_ok.wav', volume: 0.88);
   void playExtraWord() => _playSfx('extra_word.wav', volume: 0.85);
-  void playWordBad() => _playSfx('word_bad.wav', volume: 0.72);
-  void playCoin() => _playSfx('coin.wav', volume: 0.85);
+  void playWordBad() => _playSfx('word_bad.wav', volume: 0.74);
+  void playCoin() => _playSfx('coin.wav', volume: 0.86);
   void playWin() => _playSfx('win.wav', volume: 0.92);
 }
 
 // ============================================================
-// مدل و دیتای ۱۰۰ مرحله کامل دیوان زرنگار (۵ دفتر × ۲۰ مرحله)
+// ۱۰۰ مرحله کامل فارسی (۵ دفتر × ۲۰ مرحله)
 // ============================================================
 class ZarLevel {
   final int number;
@@ -197,10 +212,9 @@ const String _ch1 = 'دفتر اول: دیباچه';
 const String _ch2 = 'دفتر دوم: گلستان';
 const String _ch3 = 'دفتر سوم: گنجینه';
 const String _ch4 = 'دفتر چهارم: شاهنامه';
-const String _ch5 = 'دفتر پنجم: هفت‌خان سیمرغ';
+const String _ch5 = 'دفتر پنجم: هفت‌خان';
 
 const List<ZarLevel> kZarLevels = [
-  // دفتر اول: دیباچه (۱ تا ۲۰)
   ZarLevel(1, _ch1, ['م', 'ا', 'ر'], ['مار', 'رام'], ['امر']),
   ZarLevel(2, _ch1, ['س', 'ب', 'ز'], ['سبز', 'بز', 'بس'], []),
   ZarLevel(3, _ch1, ['د', 'ر', 'س'], ['درس', 'سرد', 'در', 'سر'], ['سد']),
@@ -222,7 +236,6 @@ const List<ZarLevel> kZarLevels = [
   ZarLevel(19, _ch1, ['م', 'ه', 'ت', 'ا', 'ب'], ['مهتاب', 'ماه', 'تاب', 'مات', 'بام'], ['بها', 'هم', 'ته', 'به']),
   ZarLevel(20, _ch1, ['د', 'ی', 'و', 'ا', 'ن'], ['دیوان', 'دیو', 'دین', 'یاد', 'نوا'], ['وان', 'دان', 'دون', 'نود', 'این']),
 
-  // دفتر دوم: گلستان (۲۱ تا ۴۰)
   ZarLevel(21, _ch2, ['ز', 'ر', 'ن', 'گ', 'ا', 'ر'], ['زرنگار', 'زرنگ', 'نگار', 'رنگ', 'گران', 'زار'], ['راز', 'نار', 'ران', 'گاز', 'زر', 'رز', 'ارز', 'گرز', 'زنگ']),
   ZarLevel(22, _ch2, ['س', 'ی', 'م', 'ر', 'غ'], ['سیمرغ', 'سیم', 'سیر', 'مرغ', 'غم'], ['رسم', 'سم', 'سر', 'سرم', 'مس']),
   ZarLevel(23, _ch2, ['پ', 'ا', 'د', 'ش', 'ا', 'ه'], ['پادشاه', 'شاه', 'شاد', 'پاشا', 'پاد', 'پشه'], ['پاش', 'پا', 'ده', 'شهد']),
@@ -244,7 +257,6 @@ const List<ZarLevel> kZarLevels = [
   ZarLevel(39, _ch2, ['س', 'ا', 'ح', 'ل'], ['ساحل', 'حال', 'سال', 'حل'], ['حس']),
   ZarLevel(40, _ch2, ['ج', 'ن', 'گ', 'ل'], ['جنگل', 'جنگ', 'گنج', 'لنگ', 'گل'], ['جن']),
 
-  // دفتر سوم: گنجینه (۴۱ تا ۶۰)
   ZarLevel(41, _ch3, ['ف', 'ر', 'ش', 'ت', 'ه'], ['فرشته', 'فرش', 'شتر', 'رشته', 'تشر', 'شرف'], ['شر', 'تر', 'هفت']),
   ZarLevel(42, _ch3, ['گ', 'و', 'ه', 'ر'], ['گوهر', 'گروه', 'گور', 'هر'], ['ره', 'رو']),
   ZarLevel(43, _ch3, ['ز', 'م', 'ر', 'د'], ['زمرد', 'مرد', 'مزد', 'درز', 'زرد'], ['در', 'رد', 'رز', 'زر', 'رم', 'دم']),
@@ -266,7 +278,6 @@ const List<ZarLevel> kZarLevels = [
   ZarLevel(59, _ch3, ['د', 'ی', 'د', 'ا', 'ر'], ['دیدار', 'دیر', 'دار', 'یاد', 'یار', 'دید'], ['در', 'رد', 'راد', 'داد']),
   ZarLevel(60, _ch3, ['س', 'ر', 'ا', 'ی', 'ش'], ['سرایش', 'سیر', 'شیر', 'ریش', 'سار', 'یار'], ['سرا', 'سر', 'شر', 'یاس']),
 
-  // دفتر چهارم: شاهنامه (۶۱ تا ۸۰)
   ZarLevel(61, _ch4, ['ر', 'س', 'ت', 'م'], ['رستم', 'سرم', 'رسم', 'ترس', 'متر', 'مست'], ['سر', 'سم', 'تر', 'مس', 'رم']),
   ZarLevel(62, _ch4, ['س', 'ه', 'ر', 'ا', 'ب'], ['سهراب', 'بهار', 'سراب', 'بهر', 'سار', 'بار'], ['ابر', 'راه', 'بره', 'سر', 'هر', 'رب', 'به']),
   ZarLevel(63, _ch4, ['ک', 'ا', 'و', 'ه'], ['کاوه', 'کوه', 'کاه', 'هوا'], ['که', 'او']),
@@ -288,7 +299,6 @@ const List<ZarLevel> kZarLevels = [
   ZarLevel(79, _ch4, ['ک', 'م', 'ا', 'ن', 'گ', 'ر'], ['کمانگر', 'کمان', 'مکان', 'گران', 'رنگ', 'گام'], ['کار', 'مار', 'نار', 'ران', 'رام', 'نام', 'گرم', 'مرگ', 'کم', 'نرم']),
   ZarLevel(80, _ch4, ['ج', 'ا', 'و', 'ی', 'د'], ['جاوید', 'جادو', 'دیو', 'یاد', 'جو', 'جا'], ['دی']),
 
-  // دفتر پنجم: هفت‌خان سیمرغ (۸۱ تا ۱۰۰)
   ZarLevel(81, _ch5, ['پ', 'ر', 'س', 'ت', 'و'], ['پرستو', 'پوست', 'سرو', 'پست', 'تور', 'سوت'], ['پر', 'سر', 'تر', 'توس', 'پسر', 'سپر', 'ترس']),
   ZarLevel(82, _ch5, ['ک', 'ب', 'و', 'ت', 'ر'], ['کبوتر', 'کوتر', 'بکر', 'تور', 'تبر', 'بوت'], ['کر', 'تر', 'بت', 'کت', 'تک']),
   ZarLevel(83, _ch5, ['م', 'ر', 'غ', 'ز', 'ا', 'ر'], ['مرغزار', 'مرغ', 'مغز', 'غار', 'زار', 'راز'], ['مار', 'رام', 'غم', 'زر', 'رز', 'ارز']),
@@ -312,7 +322,35 @@ const List<ZarLevel> kZarLevels = [
 ];
 
 // ============================================================
-// بسته‌های بازارچه اشرفی (آماده اتصال به پولاکی بازار و مایکت)
+// گردونه شانس روزانه (۲۰ تا ۱۰۰ اشرفی + پوچ)
+// ============================================================
+class WheelSlice {
+  final String label;
+  final int reward; // 0 = پوچ
+  final Color color;
+  final int weight;
+
+  const WheelSlice({
+    required this.label,
+    required this.reward,
+    required this.color,
+    required this.weight,
+  });
+}
+
+const List<WheelSlice> kWheelSlices = [
+  WheelSlice(label: '۲۰', reward: 20, color: Color(0xFF7D4F2A), weight: 22),
+  WheelSlice(label: 'پوچ', reward: 0, color: Color(0xFF3E2617), weight: 11),
+  WheelSlice(label: '۴۰', reward: 40, color: Color(0xFFC4822B), weight: 16),
+  WheelSlice(label: '۶۰', reward: 60, color: Color(0xFF28584F), weight: 10),
+  WheelSlice(label: 'پوچ', reward: 0, color: Color(0xFF6B2A22), weight: 11),
+  WheelSlice(label: '۸۰', reward: 80, color: Color(0xFFB36D22), weight: 6),
+  WheelSlice(label: '۳۰', reward: 30, color: Color(0xFF6E4726), weight: 20),
+  WheelSlice(label: '۱۰۰', reward: 100, color: Color(0xFFE8A42C), weight: 4),
+];
+
+// ============================================================
+// بسته‌های بازارچه اشرفی (۶ بسته + حذف تبلیغات)
 // ============================================================
 class StorePack {
   final String sku;
@@ -339,7 +377,7 @@ class StorePack {
 const List<StorePack> kStorePacks = [
   StorePack(
     sku: 'zarnegar_starter',
-    title: 'پیشنهاد خوش‌آمدگویی',
+    title: 'بسته خوش‌آمدگویی',
     subtitle: 'فقط یک‌بار خرید با ۷۵٪ تخفیف ویژه شروع',
     ashrafi: 400,
     priceToman: '۱۹,۰۰۰ تومان',
@@ -349,7 +387,7 @@ const List<StorePack> kStorePacks = [
   StorePack(
     sku: 'zarnegar_eco',
     title: 'بسته اقتصادی',
-    subtitle: 'دم‌دستی برای عبور سریع از مراحل سخت',
+    subtitle: 'مناسب برای عبور سریع از مراحل چالشی',
     ashrafi: 350,
     priceToman: '۲۹,۰۰۰ تومان',
   ),
@@ -363,7 +401,7 @@ const List<StorePack> kStorePacks = [
   StorePack(
     sku: 'zarnegar_gold',
     title: 'بسته ویژه (طلایی)',
-    subtitle: 'انتخاب اول بازیکنان حرفه‌ای زرنگار',
+    subtitle: 'محبوب‌ترین انتخاب بازیکنان زرنگار',
     ashrafi: 2000,
     priceToman: '۱۱۹,۰۰۰ تومان',
     badge: 'پرفروش‌ترین',
@@ -371,7 +409,7 @@ const List<StorePack> kStorePacks = [
   StorePack(
     sku: 'zarnegar_royal',
     title: 'خزانه شاهانه',
-    subtitle: 'آماده برای لیگ‌ها و چالش‌های آینده',
+    subtitle: 'ذخیره کامل برای مراحل پیشرفته و لیگ‌ها',
     ashrafi: 4800,
     priceToman: '۲۴۹,۰۰۰ تومان',
   ),
@@ -387,14 +425,12 @@ const List<StorePack> kStorePacks = [
   StorePack(
     sku: 'zarnegar_remove_ads',
     title: 'حذف همیشگی تبلیغات',
-    subtitle: 'بازی بدون وقفه و حذف تبلیغات بین‌مرحله‌ای',
+    subtitle: 'بازی آرام و بدون تبلیغات بین‌مرحله‌ای',
     ashrafi: 0,
     priceToman: '۶۹,۰۰۰ تومان',
     removesAds: true,
   ),
 ];
-
-const List<int> kDailyRewards = [15, 25, 35, 50, 65, 80, 100];
 
 // ============================================================
 // مدیریت وضعیت، ذخیره دائمی و اقتصاد اشرفی
@@ -406,6 +442,7 @@ class GameProgress extends ChangeNotifier {
   static const int costBomb = 100;
   static const int costGoldenKey = 150;
   static const int rewardVideoAshrafi = 30;
+  static const int bonusWordReward = 5;
   static const int extraWordsTarget = 5;
   static const int extraWordsReward = 25;
 
@@ -415,8 +452,7 @@ class GameProgress extends ChangeNotifier {
   bool adsRemoved = false;
   bool starterPurchased = false;
   bool tutorialDone = false;
-  int dailyStreak = 0;
-  String lastDailyClaimDate = '';
+  String lastWheelDate = '';
   int stagesCompletedSinceAd = 0;
   bool loaded = false;
 
@@ -428,8 +464,7 @@ class GameProgress extends ChangeNotifier {
     adsRemoved = prefs.getBool('zar_no_ads') ?? false;
     starterPurchased = prefs.getBool('zar_starter') ?? false;
     tutorialDone = prefs.getBool('zar_tutorial_done') ?? false;
-    dailyStreak = prefs.getInt('zar_daily_streak') ?? 0;
-    lastDailyClaimDate = prefs.getString('zar_daily_date') ?? '';
+    lastWheelDate = prefs.getString('zar_wheel_date') ?? '';
     loaded = true;
     notifyListeners();
   }
@@ -442,8 +477,7 @@ class GameProgress extends ChangeNotifier {
     await prefs.setBool('zar_no_ads', adsRemoved);
     await prefs.setBool('zar_starter', starterPurchased);
     await prefs.setBool('zar_tutorial_done', tutorialDone);
-    await prefs.setInt('zar_daily_streak', dailyStreak);
-    await prefs.setString('zar_daily_date', lastDailyClaimDate);
+    await prefs.setString('zar_wheel_date', lastWheelDate);
   }
 
   Future<void> markTutorialDone() async {
@@ -458,18 +492,17 @@ class GameProgress extends ChangeNotifier {
     return '${now.year}-${now.month}-${now.day}';
   }
 
-  bool get canClaimDaily => lastDailyClaimDate != _todayKey();
+  bool get canSpinDailyWheel => lastWheelDate != _todayKey();
 
-  Future<int> claimDailyReward() async {
-    if (!canClaimDaily) return 0;
-    final reward = kDailyRewards[dailyStreak % kDailyRewards.length];
-    ashrafi += reward;
-    dailyStreak = (dailyStreak + 1) % kDailyRewards.length;
-    lastDailyClaimDate = _todayKey();
+  Future<void> finishWheelSpin(int wonAmount, {required bool usedFreeDaily}) async {
+    if (usedFreeDaily) {
+      lastWheelDate = _todayKey();
+    }
+    if (wonAmount > 0) {
+      ashrafi += wonAmount;
+    }
     await _save();
-    SoundManager.instance.playCoin();
     notifyListeners();
-    return reward;
   }
 
   Future<void> addAshrafi(int amount) async {
@@ -523,7 +556,7 @@ class GameProgress extends ChangeNotifier {
   }
 
   Future<void> applyPurchase(StorePack pack) async {
-    // TODO: پس از دریافت کلید RSA از پیشخوان بازار، این بخش به flutter_poolakey وصل می‌شود
+    // TODO: اتصال به flutter_poolakey پس از ثبت بازی در پیشخوان بازار
     ashrafi += pack.ashrafi;
     if (pack.removesAds) adsRemoved = true;
     if (pack.isStarter) starterPurchased = true;
@@ -544,7 +577,7 @@ String toPersianDigits(Object input) {
 }
 
 // ============================================================
-// صفحه ریشه (با مدیریت خودکار قطع/وصل موزیک هنگام خروج از بازی)
+// صفحه ریشه (مدیریت صدا هنگام رفتن به پس‌زمینه)
 // ============================================================
 class ZarnegarRoot extends StatefulWidget {
   const ZarnegarRoot({super.key});
@@ -594,7 +627,7 @@ class _ZarnegarRootState extends State<ZarnegarRoot>
         if (!_progress.loaded) {
           return const Scaffold(
             body: Center(
-              child: CircularProgressIndicator(color: ZarColors.goldBright),
+              child: CircularProgressIndicator(color: ZarColors.gold),
             ),
           );
         }
@@ -605,7 +638,7 @@ class _ZarnegarRootState extends State<ZarnegarRoot>
 }
 
 // ============================================================
-// صفحه اصلی با سیمرغ راهنما و دکمه‌های کنترل صدا و موزیک
+// صفحه اصلی گرم و اصیل (میز چوبی، دفتر دیوان و نشان سیمرغ)
 // ============================================================
 class HomeScreen extends StatelessWidget {
   final GameProgress progress;
@@ -617,201 +650,197 @@ class HomeScreen extends StatelessWidget {
     final currentLevel =
         kZarLevels[(progress.unlockedStage - 1).clamp(0, kZarLevels.length - 1)];
     final isFirstTime = !progress.tutorialDone;
+    final chapterProgress = ((progress.unlockedStage - 1) % 20) + 1;
 
     return Scaffold(
-      body: SunburstBackground(
+      body: PersianDeskBackground(
         child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            child: Column(
-              children: [
-                // نوار بالا: اشرفی + صدا/موزیک + جایزه + بازارچه
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    AshrafiBadge(
-                      amount: progress.ashrafi,
-                      onTap: () => _openStore(context),
-                    ),
-                    Row(
-                      children: [
-                        const SoundControlButtons(),
-                        const SizedBox(width: 6),
-                        _TopPillButton(
-                          icon: Icons.card_giftcard_rounded,
-                          label: 'جایزه',
-                          highlight: progress.canClaimDaily,
-                          onTap: () {
-                            SoundManager.instance.playClick();
-                            _showDailyRewardDialog(context);
-                          },
-                        ),
-                        const SizedBox(width: 6),
-                        _TopPillButton(
-                          icon: Icons.storefront_rounded,
-                          label: 'بازارچه',
-                          onTap: () {
-                            SoundManager.instance.playClick();
-                            _openStore(context);
-                          },
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+          child: Column(
+            children: [
+              // نوار چوبی بالا دقیقاً هم‌سبک صفحه بازی
+              _WoodenTopBar(
+                ashrafi: progress.ashrafi,
+                stageNumber: progress.unlockedStage,
+                chapterStep: chapterProgress,
+                onAddCoins: () {
+                  SoundManager.instance.playClick();
+                  _openStore(context);
+                },
+                onSettingsTap: () {
+                  SoundManager.instance.playClick();
+                  showSettingsDialog(context, progress);
+                },
+              ),
 
-                const Spacer(),
-
-                // سیمرغ کوچولو + لوگوی سه‌بعدی زرنگار
-                const SimorghMascot(size: 108, mood: SimorghMood.cheering),
-                const SizedBox(height: 2),
-                const _Zarnegar3DLogo(),
-                const SizedBox(height: 10),
-
-                // حباب پیام سیمرغ
-                SimorghSpeechBubble(
-                  showAvatar: false,
-                  message: isFirstTime
-                      ? 'سلام قهرمان! من سیمرغ راهنمای توأم! بزن روی دکمه پایین تا بازی اول رو با هم تمرینی بریم!'
-                      : 'خوش برگشتی رفیق! آماده‌ای مرحله ${toPersianDigits(progress.unlockedStage)} رو بترکونی و اشرفی جمع کنی؟',
-                ),
-                const SizedBox(height: 14),
-
-                // کارت پیشرفت دفتر
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: BoxDecoration(
-                    color: ZarColors.tealDeep.withOpacity(0.84),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: ZarColors.goldBright, width: 1.8),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.22),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Column(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            currentLevel.chapter,
-                            style: const TextStyle(
-                              color: ZarColors.goldBright,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w900,
-                            ),
+                      const Spacer(),
+
+                      // جلد دفترچه کاهی زرنگار با نشان سیمرغ
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [ZarColors.paperLight, ZarColors.paperMid],
                           ),
-                          Text(
-                            'مرحله ${toPersianDigits(progress.unlockedStage)} از ${toPersianDigits(kZarLevels.length)}',
-                            style: const TextStyle(
-                              color: ZarColors.tileIvory,
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(color: ZarColors.woodMid, width: 3),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.55),
+                              blurRadius: 18,
+                              offset: const Offset(0, 8),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 9),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: LinearProgressIndicator(
-                          value: progress.unlockedStage / kZarLevels.length,
-                          minHeight: 10,
-                          backgroundColor: Colors.black26,
-                          valueColor: const AlwaysStoppedAnimation<Color>(ZarColors.gold),
+                          ],
+                        ),
+                        child: Column(
+                          children: [
+                            const SimorghEmblem(size: 74),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'زرنگار',
+                              style: TextStyle(
+                                fontSize: 40,
+                                fontWeight: FontWeight.w900,
+                                color: ZarColors.woodDark,
+                                height: 1.1,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'دفتر واژه‌های پارسی',
+                              style: TextStyle(
+                                fontSize: 13.5,
+                                color: ZarColors.woodMid.withOpacity(0.9),
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                              decoration: BoxDecoration(
+                                color: ZarColors.slotTan.withOpacity(0.45),
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: ZarColors.paperEdge),
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        currentLevel.chapter,
+                                        style: const TextStyle(
+                                          color: ZarColors.ink,
+                                          fontSize: 13.5,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                      Text(
+                                        'مرحله ${toPersianDigits(progress.unlockedStage)} از ${toPersianDigits(kZarLevels.length)}',
+                                        style: const TextStyle(
+                                          color: ZarColors.woodDark,
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(6),
+                                    child: LinearProgressIndicator(
+                                      value: progress.unlockedStage / kZarLevels.length,
+                                      minHeight: 8,
+                                      backgroundColor: ZarColors.woodDark.withOpacity(0.22),
+                                      valueColor: const AlwaysStoppedAnimation<Color>(
+                                        ZarColors.leafGreen,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
 
-                // دکمه اصلی سه‌بعدی شروع بازی
-                JuicyButton(
-                  label: isFirstTime
-                      ? 'شروع بازی تمرینی با سیمرغ'
-                      : 'شروع مرحله ${toPersianDigits(progress.unlockedStage)}',
-                  icon: Icons.play_arrow_rounded,
-                  onTap: () {
-                    SoundManager.instance.playClick();
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => GameScreen(
-                          progress: progress,
-                          initialStageNumber: isFirstTime ? 1 : progress.unlockedStage,
-                          startTutorial: isFirstTime,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 12),
+                      const SizedBox(height: 20),
 
-                // دکمه‌های فرعی: دفترها، آموزش سیمرغ، ویدیوی رایگان
-                Row(
-                  children: [
-                    Expanded(
-                      child: _SecondaryActionTile(
-                        icon: Icons.menu_book_rounded,
-                        label: 'فهرست مراحل',
-                        color: ZarColors.goldBright,
-                        onTap: () {
-                          SoundManager.instance.playClick();
-                          _showLevelsSheet(context);
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: _SecondaryActionTile(
-                        icon: Icons.school_rounded,
-                        label: 'تمرین با سیمرغ',
-                        color: ZarColors.coral,
+                      // دکمه اصلی چوبی-طلایی شروع بازی
+                      BronzeActionButton(
+                        label: isFirstTime
+                            ? 'شروع مرحله اول (تمرینی)'
+                            : 'ادامه مرحله ${toPersianDigits(progress.unlockedStage)}',
+                        icon: Icons.play_arrow_rounded,
+                        isPrimary: true,
                         onTap: () {
                           SoundManager.instance.playClick();
                           Navigator.of(context).push(
                             MaterialPageRoute(
                               builder: (_) => GameScreen(
                                 progress: progress,
-                                initialStageNumber: 1,
-                                startTutorial: true,
+                                initialStageNumber: isFirstTime ? 1 : progress.unlockedStage,
+                                startTutorial: isFirstTime,
                               ),
                             ),
                           );
                         },
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: _SecondaryActionTile(
-                        icon: Icons.play_circle_fill_rounded,
-                        label: '+۳۰ اشرفی',
-                        color: ZarColors.mint,
-                        onTap: () {
-                          SoundManager.instance.playClick();
-                          showRewardedVideoDialog(context, progress);
-                        },
-                      ),
-                    ),
-                  ],
-                ),
 
-                const Spacer(),
-                Text(
-                  'زرنگار نسخه ۱.۲ • ۱۰۰ مرحله با صدا و فونت فارسی',
-                  style: TextStyle(
-                    color: ZarColors.tileIvory.withOpacity(0.7),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
+                      const SizedBox(height: 12),
+
+                      // ۳ دکمه برنزی پایین: گردونه روزانه، مراحل بازی، ویدیوی +۳۰ اشرفی
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _HomeBronzeTile(
+                              icon: Icons.casino_rounded,
+                              label: 'گردونه شانس',
+                              highlightDot: progress.canSpinDailyWheel,
+                              onTap: () {
+                                SoundManager.instance.playClick();
+                                showDailyWheelDialog(context, progress);
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _HomeBronzeTile(
+                              icon: Icons.menu_book_rounded,
+                              label: 'مراحل بازی',
+                              onTap: () {
+                                SoundManager.instance.playClick();
+                                _showLevelsSheet(context);
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: _HomeBronzeTile(
+                              icon: Icons.ondemand_video_rounded,
+                              label: '+۳۰ اشرفی',
+                              onTap: () {
+                                SoundManager.instance.playClick();
+                                showRewardedVideoDialog(context, progress);
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const Spacer(),
+                    ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -824,145 +853,23 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  void _showDailyRewardDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (ctx) {
-        return AlertDialog(
-          backgroundColor: ZarColors.bubbleCream,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: const BorderSide(color: ZarColors.gold, width: 3),
-          ),
-          title: const Row(
-            children: [
-              Icon(Icons.card_giftcard_rounded, color: ZarColors.goldDeep),
-              SizedBox(width: 8),
-              Text(
-                'جایزه روزانه سیمرغ',
-                style: TextStyle(
-                  color: ZarColors.outlineBrown,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ],
-          ),
-          content: Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            alignment: WrapAlignment.center,
-            children: List.generate(kDailyRewards.length, (index) {
-              final isCurrent = index == progress.dailyStreak;
-              final isPast = index < progress.dailyStreak;
-              return Container(
-                width: 74,
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
-                decoration: BoxDecoration(
-                  color: isCurrent
-                      ? ZarColors.goldBright
-                      : isPast
-                          ? ZarColors.mint.withOpacity(0.25)
-                          : Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: isCurrent
-                        ? ZarColors.outlineBrown
-                        : isPast
-                            ? ZarColors.tealMid
-                            : ZarColors.tileShadow,
-                    width: isCurrent ? 2.2 : 1.2,
-                  ),
-                ),
-                child: Column(
-                  children: [
-                    Text(
-                      'روز ${toPersianDigits(index + 1)}',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: ZarColors.outlineBrown,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '+${toPersianDigits(kDailyRewards[index])}',
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: ZarColors.goldDeep,
-                      ),
-                    ),
-                    const Text(
-                      'اشرفی',
-                      style: TextStyle(fontSize: 10, color: ZarColors.outlineBrown),
-                    ),
-                  ],
-                ),
-              );
-            }),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text(
-                'بستن',
-                style: TextStyle(color: ZarColors.outlineBrown, fontWeight: FontWeight.bold),
-              ),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: progress.canClaimDaily ? ZarColors.gold : Colors.grey.shade400,
-                foregroundColor: ZarColors.outlineBrown,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-              onPressed: progress.canClaimDaily
-                  ? () async {
-                      final earned = await progress.claimDailyReward();
-                      if (ctx.mounted) Navigator.pop(ctx);
-                      if (context.mounted && earned > 0) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            backgroundColor: ZarColors.tealDeep,
-                            content: Text(
-                              'آفرین! ${toPersianDigits(earned)} اشرفی جایزه امروز به خزانه اضافه شد!',
-                              style: const TextStyle(
-                                color: ZarColors.goldBright,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        );
-                      }
-                    }
-                  : null,
-              child: Text(
-                progress.canClaimDaily ? 'دریافت جایزه' : 'امروز گرفتی',
-                style: const TextStyle(fontWeight: FontWeight.w900),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   void _showLevelsSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: ZarColors.bubbleCream,
+      backgroundColor: ZarColors.paperLight,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) {
         return Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(18),
           child: Column(
             children: [
               const Text(
-                'فهرست ۱۰۰ مرحله دیوان زرنگار',
+                'فهرست ۱۰۰ مرحله زرنگار',
                 style: TextStyle(
-                  color: ZarColors.outlineBrown,
-                  fontSize: 18,
+                  color: ZarColors.ink,
+                  fontSize: 17,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -980,7 +887,7 @@ class HomeScreen extends StatelessWidget {
                     final unlocked = stageNum <= progress.unlockedStage;
                     final isCurrent = stageNum == progress.unlockedStage;
                     return InkWell(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       onTap: unlocked
                           ? () {
                               SoundManager.instance.playClick();
@@ -1001,16 +908,12 @@ class HomeScreen extends StatelessWidget {
                           color: isCurrent
                               ? ZarColors.gold
                               : unlocked
-                                  ? ZarColors.tealBright
-                                  : Colors.black12,
-                          borderRadius: BorderRadius.circular(14),
+                                  ? ZarColors.woodMid
+                                  : ZarColors.slotTan.withOpacity(0.65),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isCurrent
-                                ? ZarColors.outlineBrown
-                                : unlocked
-                                    ? ZarColors.tealDeep
-                                    : Colors.black26,
-                            width: isCurrent ? 2.2 : 1.4,
+                            color: isCurrent ? ZarColors.woodDark : ZarColors.woodLight,
+                            width: isCurrent ? 2 : 1.2,
                           ),
                         ),
                         child: Center(
@@ -1018,15 +921,15 @@ class HomeScreen extends StatelessWidget {
                               ? Text(
                                   toPersianDigits(stageNum),
                                   style: TextStyle(
-                                    fontSize: 17,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w900,
-                                    color: isCurrent ? ZarColors.outlineBrown : Colors.white,
+                                    color: isCurrent ? ZarColors.ink : ZarColors.cardCream,
                                   ),
                                 )
-                              : const Icon(
+                              : Icon(
                                   Icons.lock_rounded,
-                                  size: 18,
-                                  color: Colors.black38,
+                                  size: 17,
+                                  color: ZarColors.woodDark.withOpacity(0.45),
                                 ),
                         ),
                       ),
@@ -1043,7 +946,547 @@ class HomeScreen extends StatelessWidget {
 }
 
 // ============================================================
-// مراحل آموزش تعاملی سیمرغ در مرحله اول
+// دیالوگ تنظیمات (قطع و وصل صدا، موزیک، مرور آموزش و بازارچه)
+// ============================================================
+void showSettingsDialog(
+  BuildContext context,
+  GameProgress progress, {
+  VoidCallback? onReplayTutorial,
+  bool showHomeButton = false,
+}) {
+  showDialog(
+    context: context,
+    builder: (ctx) {
+      return AnimatedBuilder(
+        animation: SoundManager.instance,
+        builder: (context, _) {
+          final sm = SoundManager.instance;
+          return AlertDialog(
+            backgroundColor: ZarColors.paperLight,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: ZarColors.woodMid, width: 2.5),
+            ),
+            title: const Row(
+              children: [
+                Icon(Icons.settings_rounded, color: ZarColors.woodDark),
+                SizedBox(width: 8),
+                Text(
+                  'تنظیمات زرنگار',
+                  style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w900),
+                ),
+              ],
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  activeColor: ZarColors.leafGreen,
+                  title: const Text(
+                    'افکت‌های صوتی',
+                    style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w800),
+                  ),
+                  secondary: Icon(
+                    sm.sfxEnabled ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                    color: ZarColors.woodDark,
+                  ),
+                  value: sm.sfxEnabled,
+                  onChanged: (_) => sm.toggleSfx(),
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  activeColor: ZarColors.leafGreen,
+                  title: const Text(
+                    'موزیک پس‌زمینه',
+                    style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w800),
+                  ),
+                  secondary: Icon(
+                    sm.musicEnabled ? Icons.music_note_rounded : Icons.music_off_rounded,
+                    color: ZarColors.woodDark,
+                  ),
+                  value: sm.musicEnabled,
+                  onChanged: (_) => sm.toggleMusic(),
+                ),
+                const Divider(color: ZarColors.paperEdge),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.school_rounded, color: ZarColors.woodDark),
+                  title: const Text(
+                    'مرور آموزش مرحله اول',
+                    style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w700),
+                  ),
+                  onTap: () {
+                    SoundManager.instance.playClick();
+                    Navigator.pop(ctx);
+                    if (onReplayTutorial != null) {
+                      onReplayTutorial();
+                    } else {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => GameScreen(
+                            progress: progress,
+                            initialStageNumber: 1,
+                            startTutorial: true,
+                          ),
+                        ),
+                      );
+                    }
+                  },
+                ),
+                if (showHomeButton)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.home_rounded, color: ZarColors.woodDark),
+                    title: const Text(
+                      'بازگشت به صفحه اصلی',
+                      style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w700),
+                    ),
+                    onTap: () {
+                      SoundManager.instance.playClick();
+                      Navigator.pop(ctx);
+                      Navigator.pop(context);
+                    },
+                  ),
+              ],
+            ),
+            actions: [
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: ZarColors.woodMid,
+                  foregroundColor: ZarColors.cardCream,
+                ),
+                onPressed: () {
+                  SoundManager.instance.playClick();
+                  Navigator.pop(ctx);
+                },
+                child: const Text('بستن', style: TextStyle(fontWeight: FontWeight.w800)),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+}
+
+// ============================================================
+// گردونه شانس روزانه (۲۰ تا ۱۰۰ اشرفی + پوچ + تیک‌تیک صوتی)
+// ============================================================
+Future<void> showDailyWheelDialog(
+  BuildContext context,
+  GameProgress progress,
+) async {
+  await showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (_) => _DailyWheelDialog(progress: progress),
+  );
+}
+
+class _DailyWheelDialog extends StatefulWidget {
+  final GameProgress progress;
+
+  const _DailyWheelDialog({required this.progress});
+
+  @override
+  State<_DailyWheelDialog> createState() => _DailyWheelDialogState();
+}
+
+class _DailyWheelDialogState extends State<_DailyWheelDialog>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _spinController;
+  Animation<double>? _spinAnim;
+  double _currentAngle = 0.0;
+  int _lastTickIndex = 0;
+  bool _isSpinning = false;
+  String? _resultMessage;
+  bool _wonPrize = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _spinController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 4200),
+    );
+  }
+
+  @override
+  void dispose() {
+    _spinController.dispose();
+    super.dispose();
+  }
+
+  int _pickWeightedSliceIndex() {
+    final total = kWheelSlices.fold<int>(0, (sum, s) => sum + s.weight);
+    var r = Random().nextInt(total);
+    for (int i = 0; i < kWheelSlices.length; i++) {
+      r -= kWheelSlices[i].weight;
+      if (r < 0) return i;
+    }
+    return 0;
+  }
+
+  Future<void> _startSpin({required bool freeDaily}) async {
+    if (_isSpinning) return;
+    SoundManager.instance.playClick();
+
+    final targetIndex = _pickWeightedSliceIndex();
+    final sliceAngle = (2 * pi) / kWheelSlices.length;
+    final desiredMod = (2 * pi - targetIndex * sliceAngle) % (2 * pi);
+    final currentMod = _currentAngle % (2 * pi);
+    final delta = (desiredMod - currentMod + 2 * pi) % (2 * pi);
+    final jitter = (Random().nextDouble() - 0.5) * sliceAngle * 0.42;
+    final endAngle = _currentAngle + (6 * 2 * pi) + delta + jitter;
+
+    _lastTickIndex = (_currentAngle / sliceAngle).floor();
+
+    setState(() {
+      _isSpinning = true;
+      _resultMessage = null;
+    });
+
+    _spinController.reset();
+    _spinAnim = Tween<double>(begin: _currentAngle, end: endAngle).animate(
+      CurvedAnimation(parent: _spinController, curve: Curves.easeOutQuart),
+    )..addListener(() {
+        final angle = _spinAnim!.value;
+        final tickIdx = ((angle + sliceAngle / 2) / sliceAngle).floor();
+        if (tickIdx != _lastTickIndex) {
+          _lastTickIndex = tickIdx;
+          SoundManager.instance.playTick();
+          HapticFeedback.selectionClick();
+        }
+        if (mounted) {
+          setState(() => _currentAngle = angle);
+        }
+      });
+
+    await _spinController.forward();
+    final slice = kWheelSlices[targetIndex];
+    await widget.progress.finishWheelSpin(slice.reward, usedFreeDaily: freeDaily);
+
+    if (slice.reward > 0) {
+      SoundManager.instance.playCoin();
+      HapticFeedback.mediumImpact();
+    } else {
+      SoundManager.instance.playPooch();
+      HapticFeedback.lightImpact();
+    }
+
+    if (mounted) {
+      setState(() {
+        _isSpinning = false;
+        _wonPrize = slice.reward > 0;
+        _resultMessage = slice.reward > 0
+            ? 'آفرین! ${toPersianDigits(slice.reward)} اشرفی برنده شدی!'
+            : 'این بار پوچ افتاد! فردا یا با ویدیو دوباره امتحان کن.';
+      });
+    }
+  }
+
+  Future<void> _spinWithVideo() async {
+    if (_isSpinning) return;
+    SoundManager.instance.playClick();
+    final watched = await showAdForExtraSpin(context);
+    if (watched && mounted) {
+      await _startSpin(freeDaily: false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final canFree = widget.progress.canSpinDailyWheel;
+
+    return Dialog(
+      backgroundColor: ZarColors.paperLight,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(22),
+        side: const BorderSide(color: ZarColors.woodMid, width: 3),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.casino_rounded, color: ZarColors.woodDark),
+                    SizedBox(width: 6),
+                    Text(
+                      'گردونه شانس روزانه',
+                      style: TextStyle(
+                        color: ZarColors.ink,
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+                IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(),
+                  icon: const Icon(Icons.close_rounded, color: ZarColors.woodDark),
+                  onPressed: _isSpinning
+                      ? null
+                      : () {
+                          SoundManager.instance.playClick();
+                          Navigator.pop(context);
+                        },
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'شانست رو امتحان کن: از ۲۰ تا ۱۰۰ اشرفی (همراه با پوچ)',
+              style: TextStyle(
+                color: ZarColors.ink.withOpacity(0.75),
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 15),
+                  child: SizedBox(
+                    width: 238,
+                    height: 238,
+                    child: Transform.rotate(
+                      angle: _currentAngle,
+                      child: CustomPaint(painter: _SpinWheelPainter()),
+                    ),
+                  ),
+                ),
+                CustomPaint(
+                  size: const Size(26, 28),
+                  painter: _WheelPointerPainter(),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (_resultMessage != null)
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: _wonPrize
+                      ? ZarColors.leafGreen.withOpacity(0.18)
+                      : ZarColors.alertRed.withOpacity(0.16),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _wonPrize ? ZarColors.leafGreenDark : ZarColors.alertRed,
+                  ),
+                ),
+                child: Text(
+                  _resultMessage!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: ZarColors.ink,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            if (canFree)
+              BronzeActionButton(
+                label: _isSpinning ? 'در حال چرخش...' : 'چرخاندن رایگان امروز',
+                icon: Icons.refresh_rounded,
+                isPrimary: true,
+                height: 48,
+                onTap: _isSpinning ? () {} : () => _startSpin(freeDaily: true),
+              )
+            else
+              BronzeActionButton(
+                label: _isSpinning ? 'در حال چرخش...' : 'چرخش اضافه با تماشای ویدیو',
+                icon: Icons.ondemand_video_rounded,
+                isPrimary: false,
+                height: 48,
+                onTap: _isSpinning ? () {} : _spinWithVideo,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SpinWheelPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 6;
+    final sliceAngle = (2 * pi) / kWheelSlices.length;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+
+    canvas.drawCircle(center, radius + 5, Paint()..color = ZarColors.woodDark);
+    canvas.drawCircle(center, radius + 2, Paint()..color = ZarColors.bronzeLight);
+
+    for (int i = 0; i < kWheelSlices.length; i++) {
+      final slice = kWheelSlices[i];
+      final startAngle = -pi / 2 + i * sliceAngle - sliceAngle / 2;
+
+      canvas.drawArc(rect, startAngle, sliceAngle, true, Paint()..color = slice.color);
+      canvas.drawArc(
+        rect,
+        startAngle,
+        sliceAngle,
+        true,
+        Paint()
+          ..color = ZarColors.cardCream.withOpacity(0.6)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5,
+      );
+
+      final midAngle = startAngle + sliceAngle / 2;
+      canvas.save();
+      canvas.translate(center.dx, center.dy);
+      canvas.rotate(midAngle + pi / 2);
+
+      final tp = TextPainter(
+        text: TextSpan(
+          text: slice.label,
+          style: TextStyle(
+            fontFamily: 'Vazirmatn',
+            color: slice.reward == 100 ? ZarColors.ink : ZarColors.cardCream,
+            fontSize: slice.reward == 0 ? 14.5 : 17,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        textDirection: TextDirection.rtl,
+      )..layout();
+      tp.paint(canvas, Offset(-tp.width / 2, -radius * 0.72 - tp.height / 2));
+
+      if (slice.reward > 0) {
+        final subTp = TextPainter(
+          text: TextSpan(
+            text: 'اشرفی',
+            style: TextStyle(
+              fontFamily: 'Vazirmatn',
+              color: (slice.reward == 100 ? ZarColors.ink : ZarColors.goldBright)
+                  .withOpacity(0.92),
+              fontSize: 9.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          textDirection: TextDirection.rtl,
+        )..layout();
+        subTp.paint(canvas, Offset(-subTp.width / 2, -radius * 0.49 - subTp.height / 2));
+      }
+      canvas.restore();
+    }
+
+    for (int i = 0; i < kWheelSlices.length; i++) {
+      final a = -pi / 2 + i * sliceAngle - sliceAngle / 2;
+      final peg = Offset(center.dx + (radius - 2) * cos(a), center.dy + (radius - 2) * sin(a));
+      canvas.drawCircle(peg, 3, Paint()..color = ZarColors.cardCream);
+    }
+
+    canvas.drawCircle(center, 21, Paint()..color = ZarColors.woodDark);
+    canvas.drawCircle(center, 17, Paint()..color = ZarColors.gold);
+    canvas.drawCircle(center, 7, Paint()..color = ZarColors.cardCream);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _WheelPointerPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width / 2, size.height)
+      ..lineTo(0, 4)
+      ..quadraticBezierTo(size.width / 2, -2, size.width, 4)
+      ..close();
+    canvas.drawPath(path, Paint()..color = ZarColors.alertRed);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = ZarColors.woodDark
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+Future<bool> showAdForExtraSpin(BuildContext context) async {
+  int secondsLeft = 3;
+  Timer? timer;
+  bool completed = false;
+
+  await showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (ctx) {
+      return StatefulBuilder(
+        builder: (ctx, setLocalState) {
+          timer ??= Timer.periodic(const Duration(seconds: 1), (t) {
+            if (secondsLeft > 1) {
+              setLocalState(() => secondsLeft--);
+            } else {
+              t.cancel();
+              setLocalState(() => secondsLeft = 0);
+            }
+          });
+          return AlertDialog(
+            backgroundColor: ZarColors.paperLight,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: ZarColors.woodMid, width: 2),
+            ),
+            title: const Row(
+              children: [
+                Icon(Icons.ondemand_video_rounded, color: ZarColors.woodDark),
+                SizedBox(width: 8),
+                Text(
+                  'ویدیوی چرخش اضافه',
+                  style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w900, fontSize: 16),
+                ),
+              ],
+            ),
+            content: Text(
+              secondsLeft > 0
+                  ? 'صبر کن: ${toPersianDigits(secondsLeft)} ثانیه تا باز شدن چرخش اضافه...'
+                  : 'چرخش اضافه گردونه آماده است!',
+              style: const TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w700),
+            ),
+            actions: [
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: secondsLeft == 0 ? ZarColors.gold : Colors.grey.shade400,
+                  foregroundColor: ZarColors.ink,
+                ),
+                onPressed: secondsLeft == 0
+                    ? () {
+                        completed = true;
+                        Navigator.pop(ctx);
+                      }
+                    : null,
+                child: const Text('شروع چرخش', style: TextStyle(fontWeight: FontWeight.w900)),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+  timer?.cancel();
+  return completed;
+}
+
+// ============================================================
+// آموزش تعاملی مرحله اول
 // ============================================================
 enum _TutorialStep {
   none,
@@ -1054,7 +1497,7 @@ enum _TutorialStep {
 }
 
 // ============================================================
-// صفحه اصلی بازی با چرخ حروف، صدا، سیمرغ راهنما و ۴ راهنما
+// صفحه اصلی بازی (دفتر باز کاهی + تخته چوب گردویی + کارت‌های حروف)
 // ============================================================
 class GameScreen extends StatefulWidget {
   final GameProgress progress;
@@ -1072,11 +1515,11 @@ class GameScreen extends StatefulWidget {
   State<GameScreen> createState() => _GameScreenState();
 }
 
-class _GameScreenState extends State<GameScreen>
-    with SingleTickerProviderStateMixin {
+class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin {
   late int _stageNumber;
   late ZarLevel _level;
   late List<String> _wheelLetters;
+  late List<double> _cardTilts;
   final Map<int, Set<int>> _revealedCells = {};
   final Set<String> _foundExtraWords = {};
 
@@ -1087,10 +1530,11 @@ class _GameScreenState extends State<GameScreen>
 
   _TutorialStep _tutorialStep = _TutorialStep.none;
   late AnimationController _guideAnimController;
+  double _shuffleTurns = 0.0;
 
-  String _simorghMessage = '';
-  SimorghMood _simorghMood = SimorghMood.happy;
-  Timer? _messageResetTimer;
+  String _tipMessage = '';
+  Color _tipColor = ZarColors.goldBright;
+  Timer? _tipResetTimer;
 
   @override
   void initState() {
@@ -1104,16 +1548,25 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   void dispose() {
-    _messageResetTimer?.cancel();
+    _tipResetTimer?.cancel();
     _guideAnimController.dispose();
     super.dispose();
   }
 
+  void _generateCardTilts() {
+    const preset = [0.02, -0.07, 0.08, -0.05, 0.06, -0.04, 0.05];
+    _cardTilts = List.generate(
+      _wheelLetters.length,
+      (i) => preset[i % preset.length],
+    );
+  }
+
   void _loadStage(int stageNum, {bool withTutorial = false}) {
-    _messageResetTimer?.cancel();
+    _tipResetTimer?.cancel();
     _stageNumber = stageNum.clamp(1, kZarLevels.length);
     _level = kZarLevels[_stageNumber - 1];
     _wheelLetters = List<String>.from(_level.letters);
+    _generateCardTilts();
     _revealedCells.clear();
     for (int i = 0; i < _level.words.length; i++) {
       _revealedCells[i] = <int>{};
@@ -1126,36 +1579,26 @@ class _GameScreenState extends State<GameScreen>
 
     if (withTutorial && _stageNumber == 1) {
       _tutorialStep = _TutorialStep.intro;
-      _simorghMood = SimorghMood.cheering;
-      _simorghMessage =
-          'سلام قهرمان! من سیمرغ کوچولوی زرنگارم! بیا مرحله اول رو با هم تمرینی بریم تا قلق بازی دستت بیاد.';
+      _tipColor = ZarColors.goldBright;
+      _tipMessage =
+          'خوش اومدی! مرحله اول رو تمرینی با هم می‌ریم تا روش وصل کردن کارت‌ها و ابزارها رو سریع یاد بگیری.';
     } else {
       _tutorialStep = _TutorialStep.none;
-      _simorghMood = SimorghMood.happy;
-      _simorghMessage =
-          'انگشتت رو روی حروف بکش و واژه‌های مرحله ${toPersianDigits(_stageNumber)} رو پیدا کن!';
+      _tipMessage = '';
     }
   }
 
-  void _setSimorghStatus(String msg, SimorghMood mood, {bool persist = false}) {
-    _messageResetTimer?.cancel();
+  void _showTip(String msg, Color color, {bool persist = false}) {
+    _tipResetTimer?.cancel();
     setState(() {
-      _simorghMessage = msg;
-      _simorghMood = mood;
+      _tipMessage = msg;
+      _tipColor = color;
     });
     if (!persist && _tutorialStep == _TutorialStep.none) {
-      _messageResetTimer = Timer(const Duration(seconds: 3), () {
-        if (!mounted || _tutorialStep != _TutorialStep.none) return;
-        setState(() {
-          if (widget.progress.ashrafi < GameProgress.minHintCost) {
-            _simorghMood = SimorghMood.guiding;
-            _simorghMessage =
-                'اشرفیت زیر ۴۰ تا شده! مرحله برو یا ویدیو ببین تا دوباره اشرفی جمع کنی.';
-          } else {
-            _simorghMood = SimorghMood.happy;
-            _simorghMessage = 'خوب پیش میری! حروف رو به هم وصل کن و کلمه‌ها رو بساز.';
-          }
-        });
+      _tipResetTimer = Timer(const Duration(milliseconds: 2100), () {
+        if (mounted && _tutorialStep == _TutorialStep.none) {
+          setState(() => _tipMessage = '');
+        }
       });
     }
   }
@@ -1170,6 +1613,8 @@ class _GameScreenState extends State<GameScreen>
     }
     return true;
   }
+
+  int get _bonusWordIndex => _level.words.length >= 3 ? _level.words.length - 1 : -1;
 
   String? _nextUnsolvedWord() {
     for (int i = 0; i < _level.words.length; i++) {
@@ -1213,9 +1658,8 @@ class _GameScreenState extends State<GameScreen>
     final firstWord = _nextUnsolvedWord() ?? _level.words.first;
     setState(() {
       _tutorialStep = _TutorialStep.swipeFirstWord;
-      _simorghMood = SimorghMood.guiding;
-      _simorghMessage =
-          'انگشتت رو روی حروف بذار و به ترتیب ${_formatWordSteps(firstWord)} بکش تا «$firstWord» ساخته بشه!';
+      _tipMessage =
+          'انگشتت رو روی کارت‌های چوبی بکش و ${_formatWordSteps(firstWord)} رو وصل کن تا «$firstWord» نوشته بشه.';
     });
   }
 
@@ -1223,52 +1667,58 @@ class _GameScreenState extends State<GameScreen>
     SoundManager.instance.playClick();
     final secondWord = _nextUnsolvedWord();
     if (secondWord == null) {
-      setState(() => _tutorialStep = _TutorialStep.none);
+      setState(() {
+        _tutorialStep = _TutorialStep.none;
+        _tipMessage = '';
+      });
       return;
     }
     setState(() {
       _tutorialStep = _TutorialStep.swipeSecondWord;
-      _simorghMood = SimorghMood.guiding;
-      _simorghMessage =
-          'حالا نوبت کلمه دومه! طبق نور طلایی ${_formatWordSteps(secondWord)} رو بکش تا تمرین کامل بشه!';
+      _tipMessage =
+          'حالا طبق خط راهنما ${_formatWordSteps(secondWord)} رو وصل کن تا مرحله تمرینی کامل شه.';
     });
   }
 
-  void _shuffleWheel() {
+  void _shuffleBoard() {
     HapticFeedback.selectionClick();
-    SoundManager.instance.playClick();
+    SoundManager.instance.playShuffle();
     setState(() {
-      _wheelLetters.shuffle(Random());
+      _shuffleTurns += 0.5;
+      if (_wheelLetters.length > 1) {
+        final prev = List<String>.from(_wheelLetters);
+        for (int tries = 0; tries < 5; tries++) {
+          _wheelLetters.shuffle(Random());
+          if (_wheelLetters.join() != prev.join()) break;
+        }
+        _cardTilts.shuffle(Random());
+      }
     });
-    if (_tutorialStep == _TutorialStep.none) {
-      _setSimorghStatus('جای حروف عوض شد؛ شاید اینجوری کلمه جدید به چشمت بخوره!', SimorghMood.happy);
-    }
   }
 
   String get _currentFormedWord =>
       _selectedIndices.map((i) => _wheelLetters[i]).join();
 
-  List<Offset> _letterOffsets(int count, double size) {
-    final center = Offset(size / 2, size / 2);
-    final radius = size * 0.34;
+  List<Offset> _cardOffsets(int count, double boardWidth, double boardHeight) {
+    final cx = boardWidth / 2;
+    final cy = boardHeight / 2;
+    final rx = boardWidth * 0.31;
+    final ry = boardHeight * 0.31;
     return List.generate(count, (i) {
       final angle = -pi / 2 + (2 * pi * i / count);
-      return Offset(
-        center.dx + radius * cos(angle),
-        center.dy + radius * sin(angle),
-      );
+      return Offset(cx + rx * cos(angle), cy + ry * sin(angle));
     });
   }
 
-  void _handleWheelTouch(Offset localPos, double wheelSize) {
+  void _handleBoardTouch(Offset localPos, double boardW, double boardH) {
     if (_stageCompleted) return;
     if (_tutorialStep == _TutorialStep.intro ||
         _tutorialStep == _TutorialStep.explainHints) {
       return;
     }
 
-    final offsets = _letterOffsets(_wheelLetters.length, wheelSize);
-    final hitRadius = wheelSize * 0.14;
+    final offsets = _cardOffsets(_wheelLetters.length, boardW, boardH);
+    final hitRadius = min(boardW, boardH) * 0.16;
 
     setState(() {
       _dragPosition = localPos;
@@ -1294,7 +1744,7 @@ class _GameScreenState extends State<GameScreen>
     });
   }
 
-  Future<void> _handleWheelRelease() async {
+  Future<void> _handleBoardRelease() async {
     if (_selectedIndices.isEmpty) {
       setState(() => _dragPosition = null);
       return;
@@ -1311,16 +1761,22 @@ class _GameScreenState extends State<GameScreen>
     if (matchIndex != -1) {
       if (_isWordSolved(matchIndex)) {
         SoundManager.instance.playClick();
-        _setSimorghStatus('واژه «$word» رو قبلاً پیدا کردی رفیق!', SimorghMood.guiding);
+        _showTip('واژه «$word» قبلاً در دفتر نوشته شده', ZarColors.goldBright);
         return;
       }
       HapticFeedback.mediumImpact();
-      SoundManager.instance.playWordOk();
+      final isBonusWord = matchIndex == _bonusWordIndex;
       setState(() {
         for (int c = 0; c < _level.words[matchIndex].length; c++) {
           _revealedCells[matchIndex]!.add(c);
         }
       });
+
+      if (isBonusWord) {
+        await widget.progress.addAshrafi(GameProgress.bonusWordReward);
+      } else {
+        SoundManager.instance.playWordOk();
+      }
 
       if (_allWordsSolved()) {
         await _onStageComplete();
@@ -1330,12 +1786,13 @@ class _GameScreenState extends State<GameScreen>
       if (_tutorialStep == _TutorialStep.swipeFirstWord) {
         setState(() {
           _tutorialStep = _TutorialStep.explainHints;
-          _simorghMood = SimorghMood.cheering;
-          _simorghMessage =
-              'آفرین! «$word» رو عالی ساختی! 🎉 هر وقت تو مراحل سخت گیر کردی، از راهنماهای پایین استفاده کن (یا دکمه وسط چرخ رو بزن حروف جابه‌جا شن). یادت باشه اشرفیت زیر ۴۰ بیاد راهنما قفل میشه!';
+          _tipMessage =
+              'آفرین! هر وقت گیر کردی از دکمه چرخش پایین راست برای جابه‌جایی کارت‌ها یا از دکمه لامپ پایین چپ کمک بگیر (زیر ۴۰ اشرفی راهنما قفل میشه).';
         });
+      } else if (isBonusWord) {
+        _showTip('واژه طلایی! +۵ اشرفی اضافه گرفتی', ZarColors.goldBright);
       } else {
-        _setSimorghStatus('ایول! واژه «$word» کشف شد! 🎉', SimorghMood.cheering);
+        _showTip('آفرین! «$word» پیدا شد', ZarColors.leafGreen);
       }
       return;
     }
@@ -1343,19 +1800,19 @@ class _GameScreenState extends State<GameScreen>
     if (_level.extraWords.contains(word)) {
       if (_foundExtraWords.contains(word)) {
         SoundManager.instance.playClick();
-        _setSimorghStatus('این واژه اضافه قبلاً رفته تو صندوق!', SimorghMood.guiding);
+        _showTip('این واژه اضافه قبلاً ثبت شده', ZarColors.goldBright);
       } else {
         HapticFeedback.lightImpact();
         _foundExtraWords.add(word);
         final earnedChest = await widget.progress.recordExtraWord();
         if (earnedChest) {
           SoundManager.instance.playCoin();
-          _setSimorghStatus('هورا! صندوق واژه‌های اضافه پر شد و +۲۵ اشرفی گرفتی!', SimorghMood.cheering);
+          _showTip('صندوق واژه‌های اضافه پر شد! +۲۵ اشرفی', ZarColors.goldBright);
         } else {
           SoundManager.instance.playExtraWord();
-          _setSimorghStatus(
-            'عالی! «$word» واژه اضافه بود! (${toPersianDigits(widget.progress.extraWordsProgress)} از ۵ تا جایزه)',
-            SimorghMood.cheering,
+          _showTip(
+            'واژه اضافه! (${toPersianDigits(widget.progress.extraWordsProgress)} از ۵)',
+            ZarColors.goldBright,
           );
         }
       }
@@ -1367,13 +1824,13 @@ class _GameScreenState extends State<GameScreen>
     if (_tutorialStep == _TutorialStep.swipeFirstWord ||
         _tutorialStep == _TutorialStep.swipeSecondWord) {
       final target = _nextUnsolvedWord() ?? '';
-      _setSimorghStatus(
-        'نزدیک بود! دنبال نور طلایی برو و ${_formatWordSteps(target)} رو به هم وصل کن.',
-        SimorghMood.guiding,
+      _showTip(
+        'طبق مسیر راهنما ${_formatWordSteps(target)} رو به هم وصل کن.',
+        ZarColors.alertRed,
         persist: true,
       );
     } else {
-      _setSimorghStatus('واژه «$word» تو این صفحه نیست، یه ترکیب دیگه امتحان کن!', SimorghMood.guiding);
+      _showTip('«$word» در این صفحه نیست', ZarColors.alertRed);
     }
   }
 
@@ -1390,8 +1847,7 @@ class _GameScreenState extends State<GameScreen>
 
     setState(() {
       _tutorialStep = _TutorialStep.none;
-      _simorghMood = SimorghMood.cheering;
-      _simorghMessage = 'دمت گرم قهرمان! مرحله کامل شد!';
+      _tipMessage = '';
     });
 
     await Future.delayed(const Duration(milliseconds: 350));
@@ -1404,24 +1860,24 @@ class _GameScreenState extends State<GameScreen>
       barrierDismissible: false,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: ZarColors.bubbleCream,
+          backgroundColor: ZarColors.paperLight,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(26),
-            side: const BorderSide(color: ZarColors.gold, width: 3),
+            borderRadius: BorderRadius.circular(22),
+            side: const BorderSide(color: ZarColors.woodMid, width: 3),
           ),
           title: Column(
             children: [
-              const SimorghMascot(size: 86, mood: SimorghMood.cheering),
-              const SizedBox(height: 6),
+              const SimorghEmblem(size: 64),
+              const SizedBox(height: 8),
               Text(
                 wasTutorial
-                    ? 'آفرین! تمرین با سیمرغ عالی بود!'
+                    ? 'تمرین با موفقیت تمام شد!'
                     : isLastStage
-                        ? 'هر ۱۰۰ مرحله زرنگار رو فتح کردی!'
-                        : 'مرحله ${toPersianDigits(_stageNumber)} با موفقیت گذشت!',
+                        ? 'هر ۱۰۰ مرحله زرنگار کامل شد!'
+                        : 'مرحله ${toPersianDigits(_stageNumber)} تکمیل شد',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: ZarColors.outlineBrown,
+                  color: ZarColors.ink,
                   fontWeight: FontWeight.w900,
                   fontSize: 18,
                 ),
@@ -1432,37 +1888,36 @@ class _GameScreenState extends State<GameScreen>
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                 decoration: BoxDecoration(
-                  color: ZarColors.goldBright.withOpacity(0.55),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: ZarColors.goldDeep, width: 1.5),
+                  color: ZarColors.slotTan.withOpacity(0.55),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: ZarColors.gold, width: 1.5),
                 ),
-                child: Text(
-                  '+${toPersianDigits(earned)} اشرفی جایزه گرفتی!',
-                  style: const TextStyle(
-                    color: ZarColors.outlineBrown,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w900,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.monetization_on_rounded, color: ZarColors.goldDark),
+                    const SizedBox(width: 6),
+                    Text(
+                      '+${toPersianDigits(earned)} اشرفی پاداش',
+                      style: const TextStyle(
+                        color: ZarColors.ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              if (wasTutorial) ...[
-                const SizedBox(height: 10),
-                const Text(
-                  'حالا دیگه کامل بلدی! بزن بریم مرحله ۲ و ماجراجویی اصلی رو شروع کنیم.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: ZarColors.outlineBrown, fontSize: 13),
-                ),
-              ],
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: ZarColors.tealDeep,
-                    side: const BorderSide(color: ZarColors.tealMid, width: 1.6),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    foregroundColor: ZarColors.woodDark,
+                    side: const BorderSide(color: ZarColors.woodMid, width: 1.5),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   onPressed: () async {
                     SoundManager.instance.playClick();
@@ -1473,17 +1928,18 @@ class _GameScreenState extends State<GameScreen>
                   icon: const Icon(Icons.ondemand_video_rounded),
                   label: Text(
                     '۲ برابر کردن جایزه (+${toPersianDigits(earned)} اشرفی)',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ),
               ),
             ],
           ),
           actions: [
-            JuicyButton(
+            BronzeActionButton(
               label: isLastStage ? 'بازگشت به خانه' : 'مرحله بعدی',
               icon: Icons.arrow_forward_rounded,
-              height: 50,
+              isPrimary: true,
+              height: 48,
               onTap: () {
                 SoundManager.instance.playClick();
                 Navigator.pop(ctx);
@@ -1514,36 +1970,40 @@ class _GameScreenState extends State<GameScreen>
     await showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: ZarColors.bubbleCream,
+        backgroundColor: ZarColors.paperLight,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: ZarColors.gold, width: 2.5),
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: ZarColors.woodMid, width: 2),
         ),
         title: const Text(
           'جایگاه تبلیغ بین‌مرحله‌ای تپسل',
-          style: TextStyle(color: ZarColors.outlineBrown, fontWeight: FontWeight.w900, fontSize: 16),
+          style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w900, fontSize: 16),
         ),
         content: const Text(
-          'این تبلیغ فقط هر ۳ مرحله یک‌بار نمایش داده می‌شود.\nبا خرید بسته «حذف تبلیغات» می‌توان آن را برای همیشه برداشت.',
-          style: TextStyle(color: ZarColors.outlineBrown),
+          'این تبلیغ هر ۳ مرحله یک‌بار نمایش داده می‌شود و با خرید بسته «حذف تبلیغات» برای همیشه برداشته می‌شود.',
+          style: TextStyle(color: ZarColors.ink),
         ),
         actions: [
           TextButton(
             onPressed: () {
+              SoundManager.instance.playClick();
               Navigator.pop(ctx);
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => StoreScreen(progress: widget.progress)),
               );
             },
-            child: const Text('حذف تبلیغات', style: TextStyle(color: ZarColors.tealDeep, fontWeight: FontWeight.bold)),
+            child: const Text('حذف تبلیغات', style: TextStyle(color: ZarColors.woodDark, fontWeight: FontWeight.bold)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: ZarColors.gold,
-              foregroundColor: ZarColors.outlineBrown,
+              foregroundColor: ZarColors.ink,
             ),
-            onPressed: () => Navigator.pop(ctx),
+            onPressed: () {
+              SoundManager.instance.playClick();
+              Navigator.pop(ctx);
+            },
             child: const Text('ادامه بازی', style: TextStyle(fontWeight: FontWeight.w900)),
           ),
         ],
@@ -1568,9 +2028,9 @@ class _GameScreenState extends State<GameScreen>
     final shortage = neededCost - widget.progress.ashrafi;
     showModalBottomSheet(
       context: context,
-      backgroundColor: ZarColors.bubbleCream,
+      backgroundColor: ZarColors.paperLight,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (ctx) {
         return Padding(
@@ -1578,21 +2038,21 @@ class _GameScreenState extends State<GameScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const SimorghMascot(size: 72, mood: SimorghMood.guiding),
-              const SizedBox(height: 6),
+              const Icon(Icons.lock_rounded, color: ZarColors.woodDark, size: 38),
+              const SizedBox(height: 8),
               const Text(
-                'اشرفی کافی نداری!',
+                'اشرفی کافی نیست',
                 style: TextStyle(
-                  color: ZarColors.outlineBrown,
-                  fontSize: 20,
+                  color: ZarColors.ink,
+                  fontSize: 18,
                   fontWeight: FontWeight.w900,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'برای «$hintName» به ${toPersianDigits(shortage)} اشرفی دیگر نیاز داری.\nخودت بازی کن و اشرفی جمع کن، یا ویدیوی رایگان ببین یا از بازارچه اشرفی بگیر!',
+                'برای «$hintName» به ${toPersianDigits(shortage)} اشرفی دیگر نیاز داری.\nاز گردونه شانس، تماشای ویدیو یا بازارچه اشرفی بگیر.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: ZarColors.outlineBrown, height: 1.5),
+                style: const TextStyle(color: ZarColors.ink, height: 1.55),
               ),
               const SizedBox(height: 18),
               Row(
@@ -1600,17 +2060,18 @@ class _GameScreenState extends State<GameScreen>
                   Expanded(
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: ZarColors.tealDeep,
-                        side: const BorderSide(color: ZarColors.tealMid, width: 1.8),
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        foregroundColor: ZarColors.woodDark,
+                        side: const BorderSide(color: ZarColors.woodMid, width: 1.6),
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () {
+                        SoundManager.instance.playClick();
                         Navigator.pop(ctx);
                         showRewardedVideoDialog(context, widget.progress);
                       },
                       icon: const Icon(Icons.ondemand_video_rounded),
-                      label: const Text('+۳۰ رایگان', style: TextStyle(fontWeight: FontWeight.bold)),
+                      label: const Text('+۳۰ رایگان', style: TextStyle(fontWeight: FontWeight.w800)),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -1618,11 +2079,12 @@ class _GameScreenState extends State<GameScreen>
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: ZarColors.gold,
-                        foregroundColor: ZarColors.outlineBrown,
-                        padding: const EdgeInsets.symmetric(vertical: 14),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        foregroundColor: ZarColors.ink,
+                        padding: const EdgeInsets.symmetric(vertical: 13),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () {
+                        SoundManager.instance.playClick();
                         Navigator.pop(ctx);
                         Navigator.push(
                           context,
@@ -1645,7 +2107,7 @@ class _GameScreenState extends State<GameScreen>
   Future<void> _useBulbHint() async {
     if (_tutorialStep != _TutorialStep.none) {
       SoundManager.instance.playClick();
-      _setSimorghStatus('توی مرحله تمرینی نیازی به خرج کردن اشرفی نیست، دنبال نور طلایی برو!', SimorghMood.guiding, persist: true);
+      _showTip('در مرحله تمرینی مسیر روشن را بکش', ZarColors.goldBright, persist: true);
       return;
     }
     if (widget.progress.ashrafi < GameProgress.costBulb) {
@@ -1657,19 +2119,19 @@ class _GameScreenState extends State<GameScreen>
     await widget.progress.spendAshrafi(GameProgress.costBulb);
     final pick = hidden[Random().nextInt(hidden.length)];
     HapticFeedback.mediumImpact();
-    SoundManager.instance.playCoin();
+    SoundManager.instance.playHint();
     setState(() {
       _magnifierMode = false;
       _revealedCells[pick.key]!.add(pick.value);
     });
-    _setSimorghStatus('بفرما! یه حرف برات با لامپ روشن کردم!', SimorghMood.cheering);
+    _showTip('یک حرف آشکار شد', ZarColors.goldBright);
     if (_allWordsSolved()) await _onStageComplete();
   }
 
   void _toggleMagnifierHint() {
     if (_tutorialStep != _TutorialStep.none) {
       SoundManager.instance.playClick();
-      _setSimorghStatus('توی مرحله تمرینی اشرفیت رو نگه دار، با هم راحت حلش می‌کنیم!', SimorghMood.guiding, persist: true);
+      _showTip('در مرحله تمرینی اشرفیت را نگه دار', ZarColors.goldBright, persist: true);
       return;
     }
     if (_magnifierMode) {
@@ -1683,7 +2145,7 @@ class _GameScreenState extends State<GameScreen>
     }
     SoundManager.instance.playClick();
     setState(() => _magnifierMode = true);
-    _setSimorghStatus('ذره‌بین فعاله! روی هر خونه خالی که دوست داری بزن تا باز شه.', SimorghMood.guiding, persist: true);
+    _showTip('روی هر خانه خالی در دفتر بزن تا باز شود', ZarColors.leafGreen, persist: true);
   }
 
   Future<void> _onTileTapped(int wordIdx, int charIdx) async {
@@ -1695,23 +2157,23 @@ class _GameScreenState extends State<GameScreen>
       return;
     }
     HapticFeedback.mediumImpact();
-    SoundManager.instance.playCoin();
+    SoundManager.instance.playHint();
     setState(() {
       _magnifierMode = false;
       _revealedCells[wordIdx]!.add(charIdx);
     });
-    _setSimorghStatus('انتخاب عالی! خونه دلخواهت باز شد!', SimorghMood.cheering);
+    _showTip('خانه انتخابی باز شد', ZarColors.leafGreen);
     if (_allWordsSolved()) await _onStageComplete();
   }
 
   Future<void> _useBombHint() async {
     if (_tutorialStep != _TutorialStep.none) {
       SoundManager.instance.playClick();
-      _setSimorghStatus('بمب ۳تایی رو بذار برای مراحل سخت‌تر جلوتر!', SimorghMood.guiding, persist: true);
+      _showTip('بمب را برای مراحل سخت‌تر نگه دار', ZarColors.goldBright, persist: true);
       return;
     }
     if (widget.progress.ashrafi < GameProgress.costBomb) {
-      _showInsufficientAshrafiSheet(GameProgress.costBomb, 'بمب راهنما');
+      _showInsufficientAshrafiSheet(GameProgress.costBomb, 'بمب ۳تایی');
       return;
     }
     final hidden = _getAllHiddenCells();
@@ -1720,21 +2182,21 @@ class _GameScreenState extends State<GameScreen>
     hidden.shuffle(Random());
     final count = min(3, hidden.length);
     HapticFeedback.heavyImpact();
-    SoundManager.instance.playWordOk();
+    SoundManager.instance.playMagic();
     setState(() {
       _magnifierMode = false;
       for (int i = 0; i < count; i++) {
         _revealedCells[hidden[i].key]!.add(hidden[i].value);
       }
     });
-    _setSimorghStatus('بوم! ${toPersianDigits(count)} حرف هم‌زمان باز شد!', SimorghMood.cheering);
+    _showTip('${toPersianDigits(count)} حرف هم‌زمان باز شد', ZarColors.goldBright);
     if (_allWordsSolved()) await _onStageComplete();
   }
 
   Future<void> _useGoldenKeyHint() async {
     if (_tutorialStep != _TutorialStep.none) {
       SoundManager.instance.playClick();
-      _setSimorghStatus('کلید طلایی خیلی باارزشه، نگهش دار برای مراحل سخت‌تر!', SimorghMood.guiding, persist: true);
+      _showTip('کلید طلایی را برای مراحل سخت‌تر نگه دار', ZarColors.goldBright, persist: true);
       return;
     }
     if (widget.progress.ashrafi < GameProgress.costGoldenKey) {
@@ -1749,15 +2211,155 @@ class _GameScreenState extends State<GameScreen>
     await widget.progress.spendAshrafi(GameProgress.costGoldenKey);
     final wIdx = unsolvedWords[Random().nextInt(unsolvedWords.length)];
     HapticFeedback.heavyImpact();
-    SoundManager.instance.playWordOk();
+    SoundManager.instance.playMagic();
     setState(() {
       _magnifierMode = false;
       for (int c = 0; c < _level.words[wIdx].length; c++) {
         _revealedCells[wIdx]!.add(c);
       }
     });
-    _setSimorghStatus('کلید طلایی کارش رو کرد! کل «${_level.words[wIdx]}» باز شد!', SimorghMood.cheering);
+    _showTip('کل واژه «${_level.words[wIdx]}» باز شد', ZarColors.goldBright);
     if (_allWordsSolved()) await _onStageComplete();
+  }
+
+  // ساخت ردیف یک کلمه داخل صفحه دفتر کاهی
+  Widget _buildWordRow(int wIdx, double tileSize) {
+    final word = _level.words[wIdx];
+    final isBonus = wIdx == _bonusWordIndex;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: List.generate(word.length, (cIdx) {
+          final isShown = _revealedCells[wIdx]?.contains(cIdx) ?? false;
+          return GestureDetector(
+            onTap: () => _onTileTapped(wIdx, cIdx),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              width: tileSize,
+              height: tileSize,
+              margin: const EdgeInsets.symmetric(horizontal: 2.2),
+              decoration: BoxDecoration(
+                color: isShown ? ZarColors.slotSolved : ZarColors.slotTan,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: _magnifierMode && !isShown
+                      ? ZarColors.leafGreen
+                      : isShown
+                          ? ZarColors.woodLight.withOpacity(0.55)
+                          : ZarColors.paperEdge,
+                  width: _magnifierMode && !isShown ? 2.2 : 1.0,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: ZarColors.woodDark.withOpacity(isShown ? 0.22 : 0.12),
+                    offset: const Offset(0, 1.5),
+                    blurRadius: 1,
+                  ),
+                ],
+              ),
+              child: Center(
+                child: isShown
+                    ? Text(
+                        word[cIdx],
+                        style: TextStyle(
+                          color: ZarColors.ink,
+                          fontSize: (tileSize * 0.54).clamp(15.0, 22.0),
+                          fontWeight: FontWeight.w900,
+                        ),
+                      )
+                    : isBonus
+                        ? Container(
+                            width: tileSize * 0.62,
+                            height: tileSize * 0.62,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: const RadialGradient(
+                                colors: [ZarColors.goldBright, ZarColors.gold],
+                              ),
+                              border: Border.all(color: ZarColors.goldDark, width: 1.2),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.star_rounded,
+                                size: tileSize * 0.34,
+                                color: ZarColors.woodDark,
+                              ),
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  // چیدمان هوشمند دوصفحه‌ای داخل دفتر باز (دقیقاً سبک فندق بدون سرریز)
+  Widget _buildOpenBookWords(double maxBookWidth) {
+    final longIndices = <int>[];
+    final regularIndices = <int>[];
+    for (int i = 0; i < _level.words.length; i++) {
+      if (_level.words[i].length >= 6) {
+        longIndices.add(i);
+      } else {
+        regularIndices.add(i);
+      }
+    }
+
+    final rightCol = <int>[];
+    final leftCol = <int>[];
+    for (int i = 0; i < regularIndices.length; i++) {
+      if (i.isEven) {
+        rightCol.add(regularIndices[i]);
+      } else {
+        leftCol.add(regularIndices[i]);
+      }
+    }
+
+    final halfWidth = (maxBookWidth - 26) / 2;
+    int maxColLen = 3;
+    for (final idx in regularIndices) {
+      if (_level.words[idx].length > maxColLen) {
+        maxColLen = _level.words[idx].length;
+      }
+    }
+    final colTileSize = ((halfWidth / maxColLen) - 5.5).clamp(26.0, 38.0);
+    final longTileSize = ((maxBookWidth - 34) / 6 - 5).clamp(29.0, 40.0);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // اگر کلمه ۶ حرفی داشت، تمیز بالای دفتر نمایش داده می‌شود تا ریز نشود
+        for (final idx in longIndices) _buildWordRow(idx, longTileSize),
+        if (longIndices.isNotEmpty && regularIndices.isNotEmpty)
+          const SizedBox(height: 6),
+        if (regularIndices.isNotEmpty)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // صفحه سمت راست دفتر
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: rightCol.map((i) => _buildWordRow(i, colTileSize)).toList(),
+                ),
+              ),
+              const SizedBox(width: 14),
+              // صفحه سمت چپ دفتر
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: leftCol.map((i) => _buildWordRow(i, colTileSize)).toList(),
+                ),
+              ),
+            ],
+          ),
+      ],
+    );
   }
 
   @override
@@ -1765,288 +2367,197 @@ class _GameScreenState extends State<GameScreen>
     return AnimatedBuilder(
       animation: widget.progress,
       builder: (context, _) {
-        final screenWidth = MediaQuery.of(context).size.width;
-        final wheelSize = (screenWidth * 0.62).clamp(205.0, 260.0);
+        final mq = MediaQuery.of(context);
+        final screenW = mq.size.width;
+        final chapterStep = ((_stageNumber - 1) % 20) + 1;
+        final boardW = (screenW * 0.70).clamp(235.0, 295.0);
+        final boardH = (boardW * 0.88).clamp(208.0, 256.0);
         final highlightHints = _tutorialStep == _TutorialStep.explainHints;
 
         return Scaffold(
-          body: SunburstBackground(
+          body: PersianDeskBackground(
             child: SafeArea(
               child: Column(
                 children: [
-                  // نوار بالایی صفحه بازی
+                  // ۱. نوار چوبی بالایی (تنظیمات + مرحله + پیشرفت دفتر + اشرفی با + سبز)
+                  _WoodenTopBar(
+                    ashrafi: widget.progress.ashrafi,
+                    stageNumber: _stageNumber,
+                    chapterStep: chapterStep,
+                    onAddCoins: () {
+                      SoundManager.instance.playClick();
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => StoreScreen(progress: widget.progress),
+                        ),
+                      );
+                    },
+                    onSettingsTap: () {
+                      SoundManager.instance.playClick();
+                      showSettingsDialog(
+                        context,
+                        widget.progress,
+                        showHomeButton: true,
+                        onReplayTutorial: () {
+                          setState(() => _loadStage(1, withTutorial: true));
+                        },
+                      );
+                    },
+                  ),
+
+                  // ۲. دفتر باز کاهی (محل قرارگیری جدول کلمات)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 4),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return _OpenAntiqueBook(
+                            extraProgress: widget.progress.extraWordsProgress,
+                            child: Center(
+                              child: SingleChildScrollView(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 8,
+                                ),
+                                child: _buildOpenBookWords(constraints.maxWidth - 20),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+
+                  // کادر آموزش مرحله اول (فقط در حالت تمرینی)
+                  if (_tutorialStep != _TutorialStep.none)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 2, 14, 4),
+                      child: _ParchmentGuideBanner(
+                        message: _tipMessage,
+                        actionLabel: _tutorialStep == _TutorialStep.intro
+                            ? 'شروع تمرین'
+                            : _tutorialStep == _TutorialStep.explainHints
+                                ? 'فهمیدم، ادامه'
+                                : null,
+                        onActionTap: _tutorialStep == _TutorialStep.intro
+                            ? _advanceTutorialFromIntro
+                            : _tutorialStep == _TutorialStep.explainHints
+                                ? _advanceTutorialFromHints
+                                : null,
+                      ),
+                    ),
+
+                  // نوار میانی بالای تخته چوبی: کلمه در حال کشیدن + دکمه‌های کوچک گردونه و ویدیو
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            InkWell(
-                              borderRadius: BorderRadius.circular(14),
-                              onTap: () {
-                                SoundManager.instance.playClick();
-                                Navigator.pop(context);
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: ZarColors.tealDeep.withOpacity(0.85),
-                                  borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: ZarColors.goldBright, width: 1.6),
-                                ),
-                                child: const Icon(Icons.arrow_back_rounded, color: ZarColors.goldBright, size: 20),
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            const SoundControlButtons(),
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: ZarColors.tealDeep.withOpacity(0.85),
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: ZarColors.goldBright, width: 1.5),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                _tutorialStep != _TutorialStep.none
-                                    ? 'مرحله ۱ (تمرینی)'
-                                    : 'مرحله ${toPersianDigits(_stageNumber)}',
-                                style: const TextStyle(
-                                  color: ZarColors.goldBright,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                              Text(
-                                _level.chapter,
-                                style: TextStyle(
-                                  color: ZarColors.tileIvory.withOpacity(0.85),
-                                  fontSize: 10.5,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        AshrafiBadge(
-                          amount: widget.progress.ashrafi,
+                        _MiniWoodenBadgeButton(
+                          icon: Icons.casino_rounded,
+                          label: 'گردونه',
+                          showDot: widget.progress.canSpinDailyWheel,
                           onTap: () {
                             SoundManager.instance.playClick();
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => StoreScreen(progress: widget.progress),
-                              ),
-                            );
+                            showDailyWheelDialog(context, widget.progress);
+                          },
+                        ),
+                        Expanded(
+                          child: Center(
+                            child: _selectedIndices.isNotEmpty
+                                ? Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 18,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: ZarColors.cardCream,
+                                      borderRadius: BorderRadius.circular(14),
+                                      border: Border.all(
+                                        color: ZarColors.woodLight,
+                                        width: 1.8,
+                                      ),
+                                      boxShadow: const [
+                                        BoxShadow(
+                                          color: Colors.black45,
+                                          blurRadius: 6,
+                                          offset: Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Text(
+                                      _currentFormedWord,
+                                      style: const TextStyle(
+                                        color: ZarColors.ink,
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w900,
+                                      ),
+                                    ),
+                                  )
+                                : (_tutorialStep == _TutorialStep.none &&
+                                        _tipMessage.isNotEmpty)
+                                    ? Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: ZarColors.woodFrame.withOpacity(0.9),
+                                          borderRadius: BorderRadius.circular(12),
+                                          border: Border.all(
+                                            color: _tipColor.withOpacity(0.75),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          _tipMessage,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            color: _tipColor,
+                                            fontSize: 11.5,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      )
+                                    : const SizedBox(height: 30),
+                          ),
+                        ),
+                        _MiniWoodenBadgeButton(
+                          icon: Icons.ondemand_video_rounded,
+                          label: '+۳۰ رایگان',
+                          onTap: () {
+                            SoundManager.instance.playClick();
+                            showRewardedVideoDialog(context, widget.progress);
                           },
                         ),
                       ],
                     ),
                   ),
 
-                  // نوار صندوق کلمات اضافه
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: ZarColors.tealDeep.withOpacity(0.72),
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: ZarColors.goldBright.withOpacity(0.45)),
-                      ),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.star_rounded, color: ZarColors.goldBright, size: 18),
-                          const SizedBox(width: 6),
-                          Text(
-                            'صندوق واژه‌های اضافه (${toPersianDigits(widget.progress.extraWordsProgress)}/۵)',
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: ZarColors.tileIvory,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(6),
-                              child: LinearProgressIndicator(
-                                value: widget.progress.extraWordsProgress /
-                                    GameProgress.extraWordsTarget,
-                                minHeight: 7,
-                                backgroundColor: Colors.black26,
-                                valueColor: const AlwaysStoppedAnimation<Color>(ZarColors.gold),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          const Text(
-                            '+۲۵',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              color: ZarColors.goldBright,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  // حباب راهنمای سیمرغ کوچولو
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 5, 14, 2),
-                    child: SimorghSpeechBubble(
-                      mood: _simorghMood,
-                      message: _simorghMessage,
-                      actionLabel: _tutorialStep == _TutorialStep.intro
-                          ? 'بزن بریم!'
-                          : _tutorialStep == _TutorialStep.explainHints
-                              ? 'فهمیدم، ادامه!'
-                              : null,
-                      onActionTap: _tutorialStep == _TutorialStep.intro
-                          ? _advanceTutorialFromIntro
-                          : _tutorialStep == _TutorialStep.explainHints
-                              ? _advanceTutorialFromHints
-                              : null,
-                    ),
-                  ),
-
-                  // جدول کاشی‌های سه‌بعدی کلمات
-                  Expanded(
-                    child: Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(_level.words.length, (wIdx) {
-                            final word = _level.words[wIdx];
-                            final solved = _isWordSolved(wIdx);
-                            final tileSize =
-                                (screenWidth / (word.length + 3.1)).clamp(35.0, 48.0);
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 4),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(word.length, (cIdx) {
-                                  final isShown =
-                                      _revealedCells[wIdx]?.contains(cIdx) ?? false;
-                                  return GestureDetector(
-                                    onTap: () => _onTileTapped(wIdx, cIdx),
-                                    child: AnimatedContainer(
-                                      duration: const Duration(milliseconds: 220),
-                                      width: tileSize,
-                                      height: tileSize,
-                                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                                      decoration: BoxDecoration(
-                                        gradient: isShown
-                                            ? LinearGradient(
-                                                begin: Alignment.topCenter,
-                                                end: Alignment.bottomCenter,
-                                                colors: solved
-                                                    ? [ZarColors.goldBright, ZarColors.gold]
-                                                    : [ZarColors.tileIvory, const Color(0xFFFFF0C2)],
-                                              )
-                                            : null,
-                                        color: isShown
-                                            ? null
-                                            : ZarColors.tealDeep.withOpacity(0.72),
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(
-                                          color: _magnifierMode && !isShown
-                                              ? ZarColors.mint
-                                              : isShown
-                                                  ? ZarColors.outlineBrown
-                                                  : ZarColors.goldBright.withOpacity(0.65),
-                                          width: _magnifierMode && !isShown ? 2.6 : 1.8,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: isShown
-                                                ? ZarColors.goldDeep.withOpacity(0.6)
-                                                : Colors.black26,
-                                            offset: const Offset(0, 3),
-                                            blurRadius: 1,
-                                          ),
-                                        ],
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          isShown ? word[cIdx] : '',
-                                          style: const TextStyle(
-                                            color: ZarColors.outlineBrown,
-                                            fontSize: 21,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                }),
-                              ),
-                            );
-                          }),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // نمایش کلمه در حال کشیدن
+                  // ۳. تخته چوب گردویی و کارت‌های مربعی حروف
                   SizedBox(
-                    height: 36,
-                    child: Center(
-                      child: _selectedIndices.isNotEmpty
-                          ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 4),
-                              decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [ZarColors.goldBright, ZarColors.gold],
-                                ),
-                                borderRadius: BorderRadius.circular(20),
-                                border: Border.all(color: ZarColors.outlineBrown, width: 2),
-                                boxShadow: const [
-                                  BoxShadow(
-                                    color: ZarColors.outlineBrown,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Text(
-                                _currentFormedWord,
-                                style: const TextStyle(
-                                  color: ZarColors.outlineBrown,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  // چرخ حروف شاد با نور راهنمای سیمرغ
-                  SizedBox(
-                    width: wheelSize,
-                    height: wheelSize,
+                    width: boardW,
+                    height: boardH,
                     child: GestureDetector(
-                      onPanStart: (d) => _handleWheelTouch(d.localPosition, wheelSize),
-                      onPanUpdate: (d) => _handleWheelTouch(d.localPosition, wheelSize),
-                      onPanEnd: (_) => _handleWheelRelease(),
+                      onPanStart: (d) =>
+                          _handleBoardTouch(d.localPosition, boardW, boardH),
+                      onPanUpdate: (d) =>
+                          _handleBoardTouch(d.localPosition, boardW, boardH),
+                      onPanEnd: (_) => _handleBoardRelease(),
                       child: AnimatedBuilder(
                         animation: _guideAnimController,
                         builder: (context, _) {
-                          final offsets = _letterOffsets(_wheelLetters.length, wheelSize);
+                          final offsets =
+                              _cardOffsets(_wheelLetters.length, boardW, boardH);
                           final guideIndices = _activeTutorialIndices;
+                          final cardSize =
+                              (min(boardW, boardH) * 0.235).clamp(48.0, 58.0);
                           return Stack(
                             children: [
                               Positioned.fill(
                                 child: CustomPaint(
-                                  painter: _JoyfulWheelPainter(
+                                  painter: _WalnutBoardPainter(
                                     offsets: offsets,
                                     selectedIndices: _selectedIndices,
                                     dragPosition: _dragPosition,
@@ -2055,88 +2566,68 @@ class _GameScreenState extends State<GameScreen>
                                   ),
                                 ),
                               ),
-                              Center(
-                                child: GestureDetector(
-                                  onTap: _shuffleWheel,
-                                  child: Container(
-                                    width: 46,
-                                    height: 46,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      gradient: const LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        colors: [ZarColors.tealBright, ZarColors.tealDeep],
-                                      ),
-                                      border: Border.all(color: ZarColors.goldBright, width: 2),
-                                      boxShadow: const [
-                                        BoxShadow(
-                                          color: Colors.black26,
-                                          blurRadius: 6,
-                                          offset: Offset(0, 3),
-                                        ),
-                                      ],
-                                    ),
-                                    child: const Icon(
-                                      Icons.shuffle_rounded,
-                                      color: ZarColors.goldBright,
-                                      size: 22,
-                                    ),
-                                  ),
-                                ),
-                              ),
                               ...List.generate(_wheelLetters.length, (i) {
                                 final selected = _selectedIndices.contains(i);
-                                final isFirstGuide =
-                                    guideIndices.isNotEmpty && guideIndices.first == i && !selected;
-                                final nodeDiameter = wheelSize * 0.23;
+                                final isFirstGuide = guideIndices.isNotEmpty &&
+                                    guideIndices.first == i &&
+                                    !selected;
                                 return Positioned(
-                                  left: offsets[i].dx - nodeDiameter / 2,
-                                  top: offsets[i].dy - nodeDiameter / 2,
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 110),
-                                    width: nodeDiameter,
-                                    height: nodeDiameter,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      gradient: selected
-                                          ? const LinearGradient(
-                                              begin: Alignment.topCenter,
-                                              end: Alignment.bottomCenter,
-                                              colors: [ZarColors.goldBright, ZarColors.gold],
-                                            )
-                                          : const LinearGradient(
-                                              begin: Alignment.topCenter,
-                                              end: Alignment.bottomCenter,
-                                              colors: [Colors.white, ZarColors.tileIvory],
+                                  left: offsets[i].dx - cardSize / 2,
+                                  top: offsets[i].dy - cardSize / 2,
+                                  child: Transform.rotate(
+                                    angle: selected ? 0.0 : _cardTilts[i],
+                                    child: AnimatedScale(
+                                      scale: selected ? 1.09 : 1.0,
+                                      duration: const Duration(milliseconds: 110),
+                                      child: Container(
+                                        width: cardSize,
+                                        height: cardSize,
+                                        decoration: BoxDecoration(
+                                          gradient: selected
+                                              ? const LinearGradient(
+                                                  begin: Alignment.topCenter,
+                                                  end: Alignment.bottomCenter,
+                                                  colors: [
+                                                    ZarColors.goldBright,
+                                                    ZarColors.gold,
+                                                  ],
+                                                )
+                                              : const LinearGradient(
+                                                  begin: Alignment.topLeft,
+                                                  end: Alignment.bottomRight,
+                                                  colors: [
+                                                    ZarColors.cardCream,
+                                                    ZarColors.paperMid,
+                                                  ],
+                                                ),
+                                          borderRadius: BorderRadius.circular(6),
+                                          border: Border.all(
+                                            color: selected
+                                                ? ZarColors.woodDark
+                                                : isFirstGuide
+                                                    ? ZarColors.alertRed
+                                                    : ZarColors.cardBorder,
+                                            width: selected || isFirstGuide ? 2.4 : 1.6,
+                                          ),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black.withOpacity(
+                                                selected ? 0.55 : 0.42,
+                                              ),
+                                              blurRadius: selected ? 8 : 5,
+                                              offset: const Offset(0, 4),
                                             ),
-                                      border: Border.all(
-                                        color: selected
-                                            ? ZarColors.outlineBrown
-                                            : isFirstGuide
-                                                ? ZarColors.coral
-                                                : ZarColors.goldDeep,
-                                        width: selected || isFirstGuide ? 3 : 2,
-                                      ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: selected
-                                              ? ZarColors.goldBright.withOpacity(0.8)
-                                              : isFirstGuide
-                                                  ? ZarColors.coral.withOpacity(0.7)
-                                                  : ZarColors.tileShadow,
-                                          blurRadius: selected || isFirstGuide ? 12 : 2,
-                                          offset: const Offset(0, 3),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        _wheelLetters[i],
-                                        style: const TextStyle(
-                                          color: ZarColors.outlineBrown,
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.w900,
+                                        child: Center(
+                                          child: Text(
+                                            _wheelLetters[i],
+                                            style: const TextStyle(
+                                              color: ZarColors.ink,
+                                              fontSize: 26,
+                                              fontWeight: FontWeight.w900,
+                                            ),
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -2150,59 +2641,73 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
 
-                  // نوار ۴ راهنما + دکمه ویدیوی رایگان
+                  // ۴. نوار برنزی پایین (راست: دکمه بزرگ چرخش | وسط: ۳ راهنمای دیگر | چپ: دکمه بزرگ لامپ)
                   AnimatedContainer(
-                    duration: const Duration(milliseconds: 250),
-                    margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-                    padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+                    duration: const Duration(milliseconds: 240),
+                    margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                     decoration: BoxDecoration(
                       color: highlightHints
-                          ? ZarColors.goldBright.withOpacity(0.28)
+                          ? ZarColors.gold.withOpacity(0.2)
                           : Colors.transparent,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(14),
                       border: highlightHints
-                          ? Border.all(color: ZarColors.goldBright, width: 2.5)
+                          ? Border.all(color: ZarColors.goldBright, width: 2)
                           : null,
                     ),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        _HintButton(
-                          icon: Icons.lightbulb_rounded,
-                          label: 'لامپ',
-                          cost: GameProgress.costBulb,
-                          canAfford: widget.progress.ashrafi >= GameProgress.costBulb,
+                        // دکمه بزرگ چرخش حروف (پایین راست)
+                        _CornerBronzeButton(
+                          icon: Icons.autorenew_rounded,
+                          subLabel: 'چرخش',
+                          turns: _shuffleTurns,
+                          onTap: _shuffleBoard,
+                        ),
+
+                        // سه ابزار راهنمای تکمیلی در وسط
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _CompactHintTile(
+                              icon: Icons.search_rounded,
+                              cost: GameProgress.costMagnifier,
+                              canAfford:
+                                  widget.progress.ashrafi >= GameProgress.costMagnifier,
+                              active: _magnifierMode,
+                              onTap: _toggleMagnifierHint,
+                            ),
+                            const SizedBox(width: 6),
+                            _CompactHintTile(
+                              icon: Icons.auto_awesome_rounded,
+                              cost: GameProgress.costBomb,
+                              canAfford:
+                                  widget.progress.ashrafi >= GameProgress.costBomb,
+                              onTap: _useBombHint,
+                            ),
+                            const SizedBox(width: 6),
+                            _CompactHintTile(
+                              icon: Icons.vpn_key_rounded,
+                              cost: GameProgress.costGoldenKey,
+                              canAfford:
+                                  widget.progress.ashrafi >= GameProgress.costGoldenKey,
+                              onTap: _useGoldenKeyHint,
+                            ),
+                          ],
+                        ),
+
+                        // دکمه بزرگ لامپ راهنما (پایین چپ - مثل فندق)
+                        _CornerBronzeButton(
+                          icon: widget.progress.ashrafi >= GameProgress.costBulb
+                              ? Icons.lightbulb_outline_rounded
+                              : Icons.lock_rounded,
+                          subLabel: toPersianDigits(GameProgress.costBulb),
+                          dimmed: widget.progress.ashrafi < GameProgress.costBulb,
                           onTap: _useBulbHint,
-                        ),
-                        _HintButton(
-                          icon: Icons.search_rounded,
-                          label: 'ذره‌بین',
-                          cost: GameProgress.costMagnifier,
-                          canAfford: widget.progress.ashrafi >= GameProgress.costMagnifier,
-                          active: _magnifierMode,
-                          onTap: _toggleMagnifierHint,
-                        ),
-                        _HintButton(
-                          icon: Icons.flare_rounded,
-                          label: 'بمب ۳تایی',
-                          cost: GameProgress.costBomb,
-                          canAfford: widget.progress.ashrafi >= GameProgress.costBomb,
-                          onTap: _useBombHint,
-                        ),
-                        _HintButton(
-                          icon: Icons.vpn_key_rounded,
-                          label: 'کلید طلایی',
-                          cost: GameProgress.costGoldenKey,
-                          canAfford: widget.progress.ashrafi >= GameProgress.costGoldenKey,
-                          onTap: _useGoldenKeyHint,
-                        ),
-                        _FreeVideoMiniButton(
-                          onTap: () {
-                            SoundManager.instance.playClick();
-                            showRewardedVideoDialog(context, widget.progress);
-                          },
                         ),
                       ],
                     ),
@@ -2217,14 +2722,17 @@ class _GameScreenState extends State<GameScreen>
   }
 }
 
-class _JoyfulWheelPainter extends CustomPainter {
+// ============================================================
+// نقاش تخته چوب گردویی و خط اتصال کارت‌ها
+// ============================================================
+class _WalnutBoardPainter extends CustomPainter {
   final List<Offset> offsets;
   final List<int> selectedIndices;
   final Offset? dragPosition;
   final List<int> tutorialPathIndices;
   final double tutorialProgress;
 
-  _JoyfulWheelPainter({
+  _WalnutBoardPainter({
     required this.offsets,
     required this.selectedIndices,
     required this.dragPosition,
@@ -2234,35 +2742,63 @@ class _JoyfulWheelPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final outerRadius = size.width / 2 - 4;
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
+    final rrect = RRect.fromRectAndRadius(rect, const Radius.circular(10));
 
-    final bgPaint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          ZarColors.bubbleCream.withOpacity(0.95),
-          const Color(0xFFFFE7A8).withOpacity(0.92),
-        ],
-      ).createShader(Rect.fromCircle(center: center, radius: outerRadius));
-    canvas.drawCircle(center, outerRadius, bgPaint);
-
-    canvas.drawCircle(
-      center,
-      outerRadius,
+    // سایه زیر تخته چوبی
+    canvas.drawRRect(
+      rrect.shift(const Offset(0, 6)),
       Paint()
-        ..color = ZarColors.gold
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5,
-    );
-    canvas.drawCircle(
-      center,
-      outerRadius + 2,
-      Paint()
-        ..color = ZarColors.outlineBrown.withOpacity(0.65)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
+        ..color = Colors.black.withOpacity(0.55)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
     );
 
+    // بدنه چوب گردویی تیره با گرادیان گرم
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF5A341B),
+            Color(0xFF472713),
+            Color(0xFF3A1F0E),
+          ],
+        ).createShader(rect),
+    );
+
+    // بافت ظریف رگه‌های عمودی چوب
+    canvas.save();
+    canvas.clipRRect(rrect);
+    final grainPaint = Paint()
+      ..color = Colors.black.withOpacity(0.11)
+      ..strokeWidth = 1.4;
+    for (double x = 14; x < size.width; x += 22) {
+      final path = Path()
+        ..moveTo(x, 0)
+        ..quadraticBezierTo(x + 4, size.height * 0.5, x - 2, size.height);
+      canvas.drawPath(path, grainPaint);
+    }
+    canvas.restore();
+
+    // قاب چوبی برجسته دور تخته
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = ZarColors.woodFrame
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.5,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect.deflate(3.5), const Radius.circular(8)),
+      Paint()
+        ..color = ZarColors.woodLight.withOpacity(0.42)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+
+    // مسیر راهنمای مرحله اول
     if (selectedIndices.isEmpty && tutorialPathIndices.length >= 2) {
       final guidePath = Path();
       final p0 = offsets[tutorialPathIndices.first];
@@ -2274,8 +2810,8 @@ class _JoyfulWheelPainter extends CustomPainter {
       canvas.drawPath(
         guidePath,
         Paint()
-          ..color = ZarColors.coral.withOpacity(0.32)
-          ..strokeWidth = 10
+          ..color = ZarColors.goldBright.withOpacity(0.35)
+          ..strokeWidth = 8
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
           ..style = PaintingStyle.stroke,
@@ -2285,15 +2821,17 @@ class _JoyfulWheelPainter extends CustomPainter {
       final scaled = tutorialProgress * segments;
       final segIdx = scaled.floor().clamp(0, segments - 1);
       final segT = (scaled - segIdx).clamp(0.0, 1.0);
-      final a = offsets[tutorialPathIndices[segIdx]];
-      final b = offsets[tutorialPathIndices[segIdx + 1]];
-      final dot = Offset.lerp(a, b, segT)!;
-
-      canvas.drawCircle(dot, 15, Paint()..color = ZarColors.coral.withOpacity(0.35));
-      canvas.drawCircle(dot, 8, Paint()..color = ZarColors.coral);
-      canvas.drawCircle(dot, 3.5, Paint()..color = Colors.white);
+      final dot = Offset.lerp(
+        offsets[tutorialPathIndices[segIdx]],
+        offsets[tutorialPathIndices[segIdx + 1]],
+        segT,
+      )!;
+      canvas.drawCircle(dot, 13, Paint()..color = ZarColors.gold.withOpacity(0.35));
+      canvas.drawCircle(dot, 7, Paint()..color = ZarColors.goldBright);
+      canvas.drawCircle(dot, 3, Paint()..color = Colors.white);
     }
 
+    // خط اتصال طلایی هنگام کشیدن انگشت بین کارت‌ها
     if (selectedIndices.isNotEmpty) {
       final path = Path();
       final first = offsets[selectedIndices.first];
@@ -2305,11 +2843,10 @@ class _JoyfulWheelPainter extends CustomPainter {
       if (dragPosition != null) {
         path.lineTo(dragPosition!.dx, dragPosition!.dy);
       }
-
       canvas.drawPath(
         path,
         Paint()
-          ..color = ZarColors.outlineBrown.withOpacity(0.55)
+          ..color = Colors.black.withOpacity(0.45)
           ..strokeWidth = 11
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
@@ -2318,8 +2855,8 @@ class _JoyfulWheelPainter extends CustomPainter {
       canvas.drawPath(
         path,
         Paint()
-          ..color = ZarColors.gold
-          ..strokeWidth = 6.5
+          ..color = ZarColors.goldBright
+          ..strokeWidth = 6
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
           ..style = PaintingStyle.stroke,
@@ -2328,7 +2865,303 @@ class _JoyfulWheelPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _JoyfulWheelPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _WalnutBoardPainter oldDelegate) => true;
+}
+
+// ============================================================
+// ویجت دفتر باز قدیمی (صفحه کاهی + شیار وسط + لبه ورق‌ها)
+// ============================================================
+class _OpenAntiqueBook extends StatelessWidget {
+  final Widget child;
+  final int extraProgress;
+
+  const _OpenAntiqueBook({
+    required this.child,
+    required this.extraProgress,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: ZarColors.woodDark,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: ZarColors.woodFrame, width: 2.2),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.55),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.fromLTRB(5, 4, 5, 7),
+      child: Container(
+        decoration: BoxDecoration(
+          color: ZarColors.paperEdge,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(9),
+            gradient: const LinearGradient(
+              begin: Alignment.centerRight,
+              end: Alignment.centerLeft,
+              colors: [
+                ZarColors.paperMid,
+                ZarColors.paperLight,
+                Color(0xFFD8C29F),
+                ZarColors.paperLight,
+                ZarColors.paperMid,
+              ],
+              stops: [0.0, 0.44, 0.50, 0.56, 1.0],
+            ),
+          ),
+          child: Stack(
+            children: [
+              // سایه ملایم خط تا شدن وسط دفتر
+              Center(
+                child: Container(
+                  width: 12,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        Colors.transparent,
+                        ZarColors.woodDark.withOpacity(0.14),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              child,
+              // نشانگر ظریف صندوق کلمات اضافه در پایین دفتر
+              Positioned(
+                bottom: 5,
+                left: 10,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: ZarColors.woodDark.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.auto_stories_rounded, size: 12, color: ZarColors.woodMid),
+                      const SizedBox(width: 4),
+                      Text(
+                        'واژه اضافه: ${toPersianDigits(extraProgress)}/۵',
+                        style: const TextStyle(
+                          color: ZarColors.woodDark,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ============================================================
+// نوار چوبی بالایی (دقیقاً با چیدمان فندق)
+// ============================================================
+class _WoodenTopBar extends StatelessWidget {
+  final int ashrafi;
+  final int stageNumber;
+  final int chapterStep;
+  final VoidCallback onAddCoins;
+  final VoidCallback onSettingsTap;
+
+  const _WoodenTopBar({
+    required this.ashrafi,
+    required this.stageNumber,
+    required this.chapterStep,
+    required this.onAddCoins,
+    required this.onSettingsTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(8, 6, 8, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [ZarColors.woodMid, ZarColors.woodDark],
+        ),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: ZarColors.bronzeMid, width: 1.6),
+        boxShadow: const [
+          BoxShadow(color: Colors.black45, blurRadius: 8, offset: Offset(0, 3)),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // سمت راست: دکمه تنظیمات + شماره مرحله با عدد سبز
+          Row(
+            children: [
+              InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: onSettingsTap,
+                child: Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [ZarColors.bronzeLight, ZarColors.bronzeDark],
+                    ),
+                    border: Border.all(color: ZarColors.woodFrame, width: 1.6),
+                  ),
+                  child: const Icon(Icons.settings_rounded, color: ZarColors.cardCream, size: 19),
+                ),
+              ),
+              const SizedBox(width: 7),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: ZarColors.woodFrame.withOpacity(0.85),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: ZarColors.bronzeMid.withOpacity(0.6)),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      toPersianDigits(stageNumber),
+                      style: const TextStyle(
+                        color: ZarColors.leafGreen,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w900,
+                        height: 1.0,
+                      ),
+                    ),
+                    const Text(
+                      'مرحله',
+                      style: TextStyle(
+                        color: ZarColors.cardCream,
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w700,
+                        height: 1.1,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+
+          // وسط: پیشرفت دفتر (مثلاً ۱۷/۲۰)
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${toPersianDigits(chapterStep)}/${toPersianDigits(20)}',
+                    style: const TextStyle(
+                      color: ZarColors.cardCream,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: LinearProgressIndicator(
+                      value: chapterStep / 20,
+                      minHeight: 6,
+                      backgroundColor: ZarColors.woodFrame,
+                      valueColor: const AlwaysStoppedAnimation<Color>(ZarColors.paperLight),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // سمت چپ: موجودی اشرفی + دکمه سبز + برای بازارچه
+          InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onAddCoins,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(4, 3, 4, 3),
+              decoration: BoxDecoration(
+                color: ZarColors.woodFrame.withOpacity(0.85),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: ZarColors.bronzeMid, width: 1.4),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [ZarColors.leafGreen, ZarColors.leafGreenDark],
+                      ),
+                      border: Border.all(color: ZarColors.cardCream, width: 1.2),
+                    ),
+                    child: const Icon(Icons.add_rounded, color: Colors.white, size: 17),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
+                    child: Text(
+                      toPersianDigits(ashrafi),
+                      style: const TextStyle(
+                        color: ZarColors.cardCream,
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const RadialGradient(
+                        colors: [ZarColors.goldBright, ZarColors.gold],
+                      ),
+                      border: Border.all(color: ZarColors.goldDark, width: 1.4),
+                    ),
+                    child: const Center(
+                      child: Text(
+                        'زر',
+                        style: TextStyle(
+                          color: ZarColors.woodDark,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 // ============================================================
@@ -2352,17 +3185,26 @@ class StoreScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            backgroundColor: ZarColors.tealDeep,
+            backgroundColor: ZarColors.woodDark,
             foregroundColor: ZarColors.goldBright,
             title: const Text('بازارچه اشرفی', style: TextStyle(fontWeight: FontWeight.w900)),
             actions: [
               Padding(
                 padding: const EdgeInsets.only(left: 14),
-                child: Center(child: AshrafiBadge(amount: progress.ashrafi)),
+                child: Center(
+                  child: Text(
+                    '${toPersianDigits(progress.ashrafi)} اشرفی',
+                    style: const TextStyle(
+                      color: ZarColors.cardCream,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
-          body: SunburstBackground(
+          body: PersianDeskBackground(
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -2370,35 +3212,32 @@ class StoreScreen extends StatelessWidget {
                   margin: const EdgeInsets.only(bottom: 14),
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: ZarColors.bubbleCream,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: ZarColors.mint, width: 2.5),
-                    boxShadow: const [
-                      BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4)),
-                    ],
+                    color: ZarColors.paperLight,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: ZarColors.leafGreenDark, width: 2),
                   ),
                   child: Row(
                     children: [
-                      const SimorghMascot(size: 56, mood: SimorghMood.cheering),
-                      const SizedBox(width: 10),
+                      const Icon(Icons.ondemand_video_rounded, color: ZarColors.leafGreenDark, size: 32),
+                      const SizedBox(width: 12),
                       const Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'اشرفی رایگان با ویدیو',
+                              'اشرفی رایگان با تماشای ویدیو',
                               style: TextStyle(
-                                color: ZarColors.outlineBrown,
+                                color: ZarColors.ink,
                                 fontWeight: FontWeight.w900,
-                                fontSize: 15,
+                                fontSize: 14.5,
                               ),
                             ),
                             Text(
                               'هر ویدیو = +۳۰ اشرفی هدیه فوری',
                               style: TextStyle(
-                                color: ZarColors.tealDeep,
+                                color: ZarColors.leafGreenDark,
                                 fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
@@ -2406,15 +3245,15 @@ class StoreScreen extends StatelessWidget {
                       ),
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: ZarColors.mint,
-                          foregroundColor: ZarColors.outlineBrown,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                          backgroundColor: ZarColors.leafGreen,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
                         onPressed: () {
                           SoundManager.instance.playClick();
                           showRewardedVideoDialog(context, progress);
                         },
-                        child: const Text('دریافت', style: TextStyle(fontWeight: FontWeight.w900)),
+                        child: const Text('دریافت', style: TextStyle(fontWeight: FontWeight.w800)),
                       ),
                     ],
                   ),
@@ -2422,37 +3261,32 @@ class StoreScreen extends StatelessWidget {
                 ...visiblePacks.map((pack) {
                   final highlighted = pack.badge != null;
                   return Container(
-                    margin: const EdgeInsets.only(bottom: 12),
+                    margin: const EdgeInsets.only(bottom: 11),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: ZarColors.bubbleCream,
-                      borderRadius: BorderRadius.circular(20),
+                      color: ZarColors.paperLight,
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: highlighted ? ZarColors.gold : ZarColors.tealMid,
-                        width: highlighted ? 2.8 : 1.5,
+                        color: highlighted ? ZarColors.gold : ZarColors.woodLight,
+                        width: highlighted ? 2.4 : 1.4,
                       ),
-                      boxShadow: const [
-                        BoxShadow(color: Colors.black26, blurRadius: 6, offset: Offset(0, 3)),
-                      ],
                     ),
                     child: Row(
                       children: [
                         Container(
-                          width: 52,
-                          height: 52,
+                          width: 46,
+                          height: 46,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            gradient: const LinearGradient(
-                              colors: [ZarColors.goldBright, ZarColors.gold],
-                            ),
-                            border: Border.all(color: ZarColors.outlineBrown, width: 2),
+                            color: ZarColors.slotTan.withOpacity(0.55),
+                            border: Border.all(color: ZarColors.gold, width: 1.8),
                           ),
                           child: Icon(
                             pack.ashrafi == 0
                                 ? Icons.block_rounded
                                 : Icons.monetization_on_rounded,
-                            color: ZarColors.outlineBrown,
-                            size: 28,
+                            color: ZarColors.goldDark,
+                            size: 25,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -2466,47 +3300,47 @@ class StoreScreen extends StatelessWidget {
                                     child: Text(
                                       pack.title,
                                       style: const TextStyle(
-                                        color: ZarColors.outlineBrown,
+                                        color: ZarColors.ink,
                                         fontWeight: FontWeight.w900,
-                                        fontSize: 15,
+                                        fontSize: 14.5,
                                       ),
                                     ),
                                   ),
                                   if (pack.badge != null) ...[
                                     const SizedBox(width: 6),
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: ZarColors.coral,
-                                        borderRadius: BorderRadius.circular(10),
+                                        color: ZarColors.alertRed,
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         pack.badge!,
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 10,
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w800,
                                         ),
                                       ),
                                     ),
                                   ],
                                 ],
                               ),
-                              const SizedBox(height: 3),
+                              const SizedBox(height: 2),
                               if (pack.ashrafi > 0)
                                 Text(
                                   '${toPersianDigits(pack.ashrafi)} اشرفی',
                                   style: const TextStyle(
-                                    color: ZarColors.goldDeep,
+                                    color: ZarColors.goldDark,
                                     fontWeight: FontWeight.w900,
-                                    fontSize: 14,
+                                    fontSize: 13.5,
                                   ),
                                 ),
                               Text(
                                 pack.subtitle,
                                 style: TextStyle(
-                                  color: ZarColors.outlineBrown.withOpacity(0.75),
-                                  fontSize: 12,
+                                  color: ZarColors.ink.withOpacity(0.72),
+                                  fontSize: 11.5,
                                 ),
                               ),
                             ],
@@ -2516,9 +3350,9 @@ class StoreScreen extends StatelessWidget {
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: ZarColors.gold,
-                            foregroundColor: ZarColors.outlineBrown,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            foregroundColor: ZarColors.ink,
+                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
                           ),
                           onPressed: () {
                             SoundManager.instance.playClick();
@@ -2533,12 +3367,6 @@ class StoreScreen extends StatelessWidget {
                     ),
                   );
                 }),
-                const SizedBox(height: 8),
-                Text(
-                  'حالت آزمایشی فعال است: پس از ثبت بازی در پیشخوان بازار یا مایکت، درگاه پولاکی جایگزین می‌شود.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: ZarColors.tileIvory.withOpacity(0.85), fontSize: 12),
-                ),
               ],
             ),
           ),
@@ -2551,28 +3379,25 @@ class StoreScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: ZarColors.bubbleCream,
+        backgroundColor: ZarColors.paperLight,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-          side: const BorderSide(color: ZarColors.gold, width: 2.5),
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: ZarColors.woodMid, width: 2),
         ),
-        title: Text(
-          pack.title,
-          style: const TextStyle(color: ZarColors.outlineBrown, fontWeight: FontWeight.w900),
-        ),
+        title: Text(pack.title, style: const TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w900)),
         content: Text(
-          'شناسه محصول (SKU): ${pack.sku}\nمبلغ: ${pack.priceToman}\n\nآیا خرید آزمایشی انجام شود؟',
-          style: const TextStyle(color: ZarColors.outlineBrown),
+          'شناسه محصول: ${pack.sku}\nمبلغ: ${pack.priceToman}\n\nآیا خرید آزمایشی انجام شود؟',
+          style: const TextStyle(color: ZarColors.ink),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('انصراف', style: TextStyle(color: ZarColors.outlineBrown)),
+            child: const Text('انصراف', style: TextStyle(color: ZarColors.ink)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: ZarColors.gold,
-              foregroundColor: ZarColors.outlineBrown,
+              foregroundColor: ZarColors.ink,
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('تایید خرید تست', style: TextStyle(fontWeight: FontWeight.w900)),
@@ -2585,7 +3410,7 @@ class StoreScreen extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            backgroundColor: ZarColors.tealDeep,
+            backgroundColor: ZarColors.woodDark,
             content: Text(
               'خرید «${pack.title}» با موفقیت انجام شد!',
               style: const TextStyle(color: ZarColors.goldBright, fontWeight: FontWeight.bold),
@@ -2624,22 +3449,18 @@ Future<void> showRewardedVideoDialog(
             }
           });
           return AlertDialog(
-            backgroundColor: ZarColors.bubbleCream,
+            backgroundColor: ZarColors.paperLight,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-              side: const BorderSide(color: ZarColors.tealBright, width: 3),
+              borderRadius: BorderRadius.circular(20),
+              side: const BorderSide(color: ZarColors.woodMid, width: 2),
             ),
             title: const Row(
               children: [
-                Icon(Icons.ondemand_video_rounded, color: ZarColors.tealDeep),
+                Icon(Icons.ondemand_video_rounded, color: ZarColors.woodDark),
                 SizedBox(width: 8),
                 Text(
                   'تبلیغ جایزه‌دار تپسل',
-                  style: TextStyle(
-                    color: ZarColors.outlineBrown,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 16,
-                  ),
+                  style: TextStyle(color: ZarColors.ink, fontWeight: FontWeight.w900, fontSize: 16),
                 ),
               ],
             ),
@@ -2648,7 +3469,7 @@ Future<void> showRewardedVideoDialog(
               children: [
                 const Text(
                   'در نسخه نهایی، ویدیوی تبلیغاتی تپسل اینجا پخش می‌شود.',
-                  style: TextStyle(color: ZarColors.outlineBrown),
+                  style: TextStyle(color: ZarColors.ink),
                 ),
                 const SizedBox(height: 14),
                 Text(
@@ -2656,9 +3477,9 @@ Future<void> showRewardedVideoDialog(
                       ? 'صبر کن: ${toPersianDigits(secondsLeft)} ثانیه...'
                       : 'جایزه +${toPersianDigits(reward)} اشرفی آماده دریافت است!',
                   style: const TextStyle(
-                    color: ZarColors.goldDeep,
+                    color: ZarColors.goldDark,
                     fontWeight: FontWeight.w900,
-                    fontSize: 16,
+                    fontSize: 15.5,
                   ),
                 ),
               ],
@@ -2667,7 +3488,7 @@ Future<void> showRewardedVideoDialog(
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: secondsLeft == 0 ? ZarColors.gold : Colors.grey.shade400,
-                  foregroundColor: ZarColors.outlineBrown,
+                  foregroundColor: ZarColors.ink,
                 ),
                 onPressed: secondsLeft == 0
                     ? () async {
@@ -2690,421 +3511,30 @@ Future<void> showRewardedVideoDialog(
 }
 
 // ============================================================
-// دکمه‌های قطع و وصل صدا و موزیک
+// پس‌زمینه میز چوبی و حاشیه فرش ایرانی + دکمه‌های برنزی
 // ============================================================
-class SoundControlButtons extends StatelessWidget {
-  const SoundControlButtons({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final sm = SoundManager.instance;
-    return AnimatedBuilder(
-      animation: sm,
-      builder: (context, _) {
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _MiniIconButton(
-              icon: sm.musicEnabled
-                  ? Icons.music_note_rounded
-                  : Icons.music_off_rounded,
-              active: sm.musicEnabled,
-              onTap: sm.toggleMusic,
-            ),
-            const SizedBox(width: 5),
-            _MiniIconButton(
-              icon: sm.sfxEnabled
-                  ? Icons.volume_up_rounded
-                  : Icons.volume_off_rounded,
-              active: sm.sfxEnabled,
-              onTap: sm.toggleSfx,
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _MiniIconButton extends StatelessWidget {
-  final IconData icon;
-  final bool active;
-  final VoidCallback onTap;
-
-  const _MiniIconButton({
-    required this.icon,
-    required this.active,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(7),
-        decoration: BoxDecoration(
-          color: active
-              ? ZarColors.tealDeep.withOpacity(0.88)
-              : Colors.black38,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: active ? ZarColors.goldBright : Colors.white38,
-            width: 1.4,
-          ),
-        ),
-        child: Icon(
-          icon,
-          color: active ? ZarColors.goldBright : Colors.white54,
-          size: 18,
-        ),
-      ),
-    );
-  }
-}
-
-// ============================================================
-// کاراکتر متحرک سیمرغ کوچولو + حباب پیام راهنما
-// ============================================================
-enum SimorghMood { happy, guiding, cheering }
-
-class SimorghMascot extends StatefulWidget {
-  final double size;
-  final SimorghMood mood;
-
-  const SimorghMascot({
-    super.key,
-    required this.size,
-    this.mood = SimorghMood.happy,
-  });
-
-  @override
-  State<SimorghMascot> createState() => _SimorghMascotState();
-}
-
-class _SimorghMascotState extends State<SimorghMascot>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _floatCtrl;
-
-  @override
-  void initState() {
-    super.initState();
-    _floatCtrl = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1600),
-    )..repeat(reverse: true);
-  }
-
-  @override
-  void dispose() {
-    _floatCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _floatCtrl,
-      builder: (context, child) {
-        final dy = (sin(_floatCtrl.value * pi) - 0.5) * 6;
-        return Transform.translate(
-          offset: Offset(0, dy),
-          child: SizedBox(
-            width: widget.size,
-            height: widget.size,
-            child: CustomPaint(
-              painter: _SimorghPainter(mood: widget.mood),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _SimorghPainter extends CustomPainter {
-  final SimorghMood mood;
-  _SimorghPainter({required this.mood});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final c = Offset(w * 0.5, h * 0.55);
-
-    canvas.drawCircle(
-      c,
-      w * 0.46,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            ZarColors.goldBright.withOpacity(0.55),
-            ZarColors.goldBright.withOpacity(0.0),
-          ],
-        ).createShader(Rect.fromCircle(center: c, radius: w * 0.46)),
-    );
-
-    final wingLift = mood == SimorghMood.cheering ? -h * 0.08 : 0.0;
-
-    void drawWing(bool isRight) {
-      final dir = isRight ? 1.0 : -1.0;
-      final wingPath = Path()
-        ..moveTo(c.dx + dir * w * 0.14, c.dy + h * 0.02)
-        ..quadraticBezierTo(
-          c.dx + dir * w * 0.48,
-          c.dy - h * 0.12 + wingLift,
-          c.dx + dir * w * 0.42,
-          c.dy + h * 0.14 + wingLift * 0.5,
-        )
-        ..quadraticBezierTo(
-          c.dx + dir * w * 0.28,
-          c.dy + h * 0.24,
-          c.dx + dir * w * 0.12,
-          c.dy + h * 0.16,
-        )
-        ..close();
-
-      canvas.drawPath(
-        wingPath,
-        Paint()
-          ..shader = LinearGradient(
-            colors: const [ZarColors.tealBright, ZarColors.coral, ZarColors.goldBright],
-            begin: isRight ? Alignment.centerLeft : Alignment.centerRight,
-            end: isRight ? Alignment.centerRight : Alignment.centerLeft,
-          ).createShader(Rect.fromLTWH(0, 0, w, h)),
-      );
-      canvas.drawPath(
-        wingPath,
-        Paint()
-          ..color = ZarColors.outlineBrown
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = max(1.4, w * 0.022),
-      );
-    }
-
-    drawWing(false);
-    drawWing(true);
-
-    final crestColors = [ZarColors.coral, ZarColors.goldBright, ZarColors.tealBright];
-    for (int i = -1; i <= 1; i++) {
-      final angle = -pi / 2 + i * 0.32;
-      final tip = Offset(c.dx + cos(angle) * w * 0.22, c.dy - h * 0.25 + sin(angle) * h * 0.22);
-      canvas.drawLine(
-        Offset(c.dx, c.dy - h * 0.26),
-        tip,
-        Paint()
-          ..color = crestColors[i + 1]
-          ..strokeWidth = max(3.0, w * 0.075)
-          ..strokeCap = StrokeCap.round,
-      );
-    }
-
-    final bodyRect = Rect.fromCenter(center: Offset(c.dx, c.dy + h * 0.12), width: w * 0.48, height: h * 0.42);
-    canvas.drawOval(bodyRect, Paint()..color = ZarColors.tealBright);
-    canvas.drawOval(
-      bodyRect,
-      Paint()
-        ..color = ZarColors.outlineBrown
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.4, w * 0.022),
-    );
-
-    final bellyRect = Rect.fromCenter(center: Offset(c.dx, c.dy + h * 0.15), width: w * 0.30, height: h * 0.28);
-    canvas.drawOval(bellyRect, Paint()..color = const Color(0xFFFFE0B5));
-
-    canvas.drawCircle(Offset(c.dx, c.dy + h * 0.17), w * 0.065, Paint()..color = ZarColors.gold);
-    canvas.drawCircle(
-      Offset(c.dx, c.dy + h * 0.17),
-      w * 0.065,
-      Paint()
-        ..color = ZarColors.outlineBrown
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.0, w * 0.015),
-    );
-
-    final headCenter = Offset(c.dx, c.dy - h * 0.10);
-    final headR = w * 0.23;
-    canvas.drawCircle(headCenter, headR, Paint()..color = const Color(0xFF47C5CE));
-    canvas.drawCircle(
-      Offset(headCenter.dx, headCenter.dy + headR * 0.2),
-      headR * 0.78,
-      Paint()..color = const Color(0xFFFFE5C2),
-    );
-    canvas.drawCircle(
-      headCenter,
-      headR,
-      Paint()
-        ..color = ZarColors.outlineBrown
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.4, w * 0.022),
-    );
-
-    final crownPath = Path()
-      ..moveTo(headCenter.dx - w * 0.11, headCenter.dy - headR * 0.78)
-      ..lineTo(headCenter.dx - w * 0.08, headCenter.dy - headR * 1.22)
-      ..lineTo(headCenter.dx, headCenter.dy - headR * 0.96)
-      ..lineTo(headCenter.dx + w * 0.08, headCenter.dy - headR * 1.22)
-      ..lineTo(headCenter.dx + w * 0.11, headCenter.dy - headR * 0.78)
-      ..close();
-    canvas.drawPath(crownPath, Paint()..color = ZarColors.gold);
-    canvas.drawPath(
-      crownPath,
-      Paint()
-        ..color = ZarColors.outlineBrown
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.2, w * 0.018),
-    );
-    canvas.drawCircle(
-      Offset(headCenter.dx, headCenter.dy - headR * 0.92),
-      w * 0.024,
-      Paint()..color = ZarColors.jewelBlue,
-    );
-
-    for (final dir in [-1.0, 1.0]) {
-      final eyeCenter = Offset(headCenter.dx + dir * w * 0.095, headCenter.dy - h * 0.01);
-      canvas.drawCircle(eyeCenter, w * 0.052, Paint()..color = ZarColors.outlineBrown);
-      canvas.drawCircle(
-        Offset(eyeCenter.dx - w * 0.016, eyeCenter.dy - w * 0.018),
-        w * 0.018,
-        Paint()..color = Colors.white,
-      );
-      canvas.drawCircle(
-        Offset(headCenter.dx + dir * w * 0.14, headCenter.dy + h * 0.05),
-        w * 0.036,
-        Paint()..color = ZarColors.coral.withOpacity(0.45),
-      );
-    }
-
-    final beakPath = Path()
-      ..moveTo(headCenter.dx - w * 0.05, headCenter.dy + h * 0.03)
-      ..lineTo(headCenter.dx + w * 0.05, headCenter.dy + h * 0.03)
-      ..lineTo(headCenter.dx, headCenter.dy + h * (mood == SimorghMood.cheering ? 0.12 : 0.095))
-      ..close();
-    canvas.drawPath(beakPath, Paint()..color = ZarColors.gold);
-    canvas.drawPath(
-      beakPath,
-      Paint()
-        ..color = ZarColors.outlineBrown
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.2, w * 0.016),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _SimorghPainter oldDelegate) => oldDelegate.mood != mood;
-}
-
-class SimorghSpeechBubble extends StatelessWidget {
-  final String message;
-  final SimorghMood mood;
-  final bool showAvatar;
-  final String? actionLabel;
-  final VoidCallback? onActionTap;
-
-  const SimorghSpeechBubble({
-    super.key,
-    required this.message,
-    this.mood = SimorghMood.happy,
-    this.showAvatar = true,
-    this.actionLabel,
-    this.onActionTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        if (showAvatar) ...[
-          SimorghMascot(size: 56, mood: mood),
-          const SizedBox(width: 8),
-        ],
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-            decoration: BoxDecoration(
-              color: ZarColors.bubbleCream,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: ZarColors.gold, width: 2.2),
-              boxShadow: [
-                BoxShadow(
-                  color: ZarColors.outlineBrown.withOpacity(0.25),
-                  blurRadius: 6,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  message,
-                  style: const TextStyle(
-                    color: ZarColors.outlineBrown,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    height: 1.5,
-                  ),
-                ),
-                if (actionLabel != null && onActionTap != null) ...[
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: ZarColors.coral,
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed: onActionTap,
-                      child: Text(
-                        actionLabel!,
-                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 12.5),
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ============================================================
-// پس‌زمینه خورشیدی فیروزه‌ای-طلایی + لوگوی سه‌بعدی و دکمه‌های شاد
-// ============================================================
-class SunburstBackground extends StatelessWidget {
+class PersianDeskBackground extends StatelessWidget {
   final Widget child;
-  const SunburstBackground({super.key, required this.child});
+  const PersianDeskBackground({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(0, -0.15),
-          radius: 1.05,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: [
-            Color(0xFF47C7CE),
-            ZarColors.tealMid,
-            ZarColors.tealDeep,
+            Color(0xFF28180E),
+            Color(0xFF1F120A),
+            Color(0xFF2C1510),
           ],
         ),
       ),
       child: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(painter: _SunburstRaysPainter()),
+            child: CustomPaint(painter: _PersianRugBackdropPainter()),
           ),
           child,
         ],
@@ -3113,47 +3543,53 @@ class SunburstBackground extends StatelessWidget {
   }
 }
 
-class _SunburstRaysPainter extends CustomPainter {
+class _PersianRugBackdropPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.5, size.height * 0.42);
-    final maxR = sqrt(size.width * size.width + size.height * size.height);
-    const rayCount = 16;
+    // نوار گرم فرش ایرانی در نیمه پایینی پس‌زمینه (حس اصیل شبیه فندق)
+    final rugTop = size.height * 0.56;
+    final rugRect = Rect.fromLTWH(0, rugTop, size.width, size.height - rugTop);
 
-    final rayPaint = Paint()..color = ZarColors.sunGlow.withOpacity(0.10);
-    for (int i = 0; i < rayCount; i++) {
-      final a1 = (2 * pi * i / rayCount);
-      final a2 = a1 + (pi / rayCount);
-      final path = Path()
-        ..moveTo(center.dx, center.dy)
-        ..lineTo(center.dx + maxR * cos(a1), center.dy + maxR * sin(a1))
-        ..lineTo(center.dx + maxR * cos(a2), center.dy + maxR * sin(a2))
-        ..close();
-      canvas.drawPath(path, rayPaint);
-    }
-
-    canvas.drawCircle(
-      center,
-      size.width * 0.52,
+    canvas.drawRect(
+      rugRect,
       Paint()
-        ..shader = RadialGradient(
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: [
-            ZarColors.sunGlow.withOpacity(0.28),
-            ZarColors.sunGlow.withOpacity(0.0),
+            ZarColors.deskDark.withOpacity(0.1),
+            ZarColors.rugCrimson.withOpacity(0.55),
+            ZarColors.rugTeal.withOpacity(0.55),
           ],
-        ).createShader(Rect.fromCircle(center: center, radius: size.width * 0.52)),
+        ).createShader(rugRect),
     );
 
-    final sparkles = [
-      Offset(size.width * 0.14, size.height * 0.18),
-      Offset(size.width * 0.86, size.height * 0.22),
-      Offset(size.width * 0.18, size.height * 0.65),
-      Offset(size.width * 0.84, size.height * 0.70),
-      Offset(size.width * 0.72, size.height * 0.12),
-    ];
-    final starPaint = Paint()..color = ZarColors.goldBright.withOpacity(0.55);
-    for (final s in sparkles) {
-      canvas.drawCircle(s, 3.2, starPaint);
+    // نقوش هندسی ظریف قالی ایرانی در پس‌زمینه پایین
+    final motifPaint = Paint()
+      ..color = ZarColors.bronzeLight.withOpacity(0.16)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.1;
+
+    const step = 46.0;
+    for (double y = rugTop + 18; y < size.height + step; y += step) {
+      for (double x = 0; x < size.width + step; x += step) {
+        final diamond = Path()
+          ..moveTo(x, y - 16)
+          ..lineTo(x + 16, y)
+          ..lineTo(x, y + 16)
+          ..lineTo(x - 16, y)
+          ..close();
+        canvas.drawPath(diamond, motifPaint);
+        canvas.drawCircle(Offset(x, y), 3.2, motifPaint);
+      }
+    }
+
+    // ریشه‌های کرم‌رنگ ظریف بالای فرش
+    final fringePaint = Paint()
+      ..color = ZarColors.paperEdge.withOpacity(0.28)
+      ..strokeWidth = 2;
+    for (double x = 8; x < size.width; x += 9) {
+      canvas.drawLine(Offset(x, rugTop - 8), Offset(x, rugTop + 4), fringePaint);
     }
   }
 
@@ -3161,159 +3597,158 @@ class _SunburstRaysPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-class _Zarnegar3DLogo extends StatelessWidget {
-  const _Zarnegar3DLogo();
+class SimorghEmblem extends StatelessWidget {
+  final double size;
+  const SimorghEmblem({super.key, required this.size});
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Text(
-          'زرنگار',
-          style: TextStyle(
-            fontSize: 44,
-            fontWeight: FontWeight.w900,
-            foreground: Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 9
-              ..color = ZarColors.outlineBrown,
-          ),
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const RadialGradient(
+          colors: [ZarColors.woodMid, ZarColors.woodDark],
         ),
-        ShaderMask(
-          shaderCallback: (bounds) => const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [ZarColors.goldBright, ZarColors.gold, ZarColors.goldDeep],
-          ).createShader(bounds),
-          child: const Text(
-            'زرنگار',
-            style: TextStyle(
-              fontSize: 44,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-            ),
-          ),
-        ),
-      ],
+        border: Border.all(color: ZarColors.gold, width: 2.2),
+        boxShadow: const [
+          BoxShadow(color: Colors.black38, blurRadius: 8, offset: Offset(0, 3)),
+        ],
+      ),
+      child: CustomPaint(painter: _SleekSimorghPainter()),
     );
   }
 }
 
-class JuicyButton extends StatelessWidget {
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-  final double height;
+class _SleekSimorghPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [ZarColors.goldBright, ZarColors.gold],
+      ).createShader(Rect.fromLTWH(0, 0, w, h));
 
-  const JuicyButton({
-    super.key,
-    required this.label,
-    required this.icon,
-    required this.onTap,
-    this.height = 56,
+    final leftWing = Path()
+      ..moveTo(w * 0.48, h * 0.56)
+      ..quadraticBezierTo(w * 0.22, h * 0.48, w * 0.17, h * 0.28)
+      ..quadraticBezierTo(w * 0.34, h * 0.34, w * 0.46, h * 0.44)
+      ..close();
+    final rightWing = Path()
+      ..moveTo(w * 0.52, h * 0.56)
+      ..quadraticBezierTo(w * 0.78, h * 0.48, w * 0.83, h * 0.28)
+      ..quadraticBezierTo(w * 0.66, h * 0.34, w * 0.54, h * 0.44)
+      ..close();
+    final body = Path()
+      ..moveTo(w * 0.50, h * 0.22)
+      ..quadraticBezierTo(w * 0.58, h * 0.35, w * 0.54, h * 0.56)
+      ..lineTo(w * 0.62, h * 0.78)
+      ..lineTo(w * 0.50, h * 0.70)
+      ..lineTo(w * 0.38, h * 0.78)
+      ..lineTo(w * 0.46, h * 0.56)
+      ..quadraticBezierTo(w * 0.42, h * 0.35, w * 0.50, h * 0.22)
+      ..close();
+
+    canvas.drawPath(leftWing, paint);
+    canvas.drawPath(rightWing, paint);
+    canvas.drawPath(body, paint);
+    canvas.drawCircle(Offset(w * 0.50, h * 0.20), w * 0.045, Paint()..color = ZarColors.cardCream);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _ParchmentGuideBanner extends StatelessWidget {
+  final String message;
+  final String? actionLabel;
+  final VoidCallback? onActionTap;
+
+  const _ParchmentGuideBanner({
+    required this.message,
+    this.actionLabel,
+    this.onActionTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(20),
-      onTap: onTap,
-      child: Container(
-        width: double.infinity,
-        height: height,
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [ZarColors.goldBright, ZarColors.gold],
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: ZarColors.paperLight,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: ZarColors.bronzeMid, width: 1.8),
+        boxShadow: const [
+          BoxShadow(color: Colors.black38, blurRadius: 6, offset: Offset(0, 2)),
+        ],
+      ),
+      child: Row(
+        children: [
+          const SimorghEmblem(size: 36),
+          const SizedBox(width: 9),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  message,
+                  style: const TextStyle(
+                    color: ZarColors.ink,
+                    fontSize: 11.8,
+                    fontWeight: FontWeight.w700,
+                    height: 1.4,
+                  ),
+                ),
+                if (actionLabel != null && onActionTap != null) ...[
+                  const SizedBox(height: 6),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: ZarColors.woodMid,
+                        foregroundColor: ZarColors.cardCream,
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+                      ),
+                      onPressed: onActionTap,
+                      child: Text(
+                        actionLabel!,
+                        style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: ZarColors.outlineBrown, width: 2.4),
-          boxShadow: const [
-            BoxShadow(
-              color: ZarColors.goldDeep,
-              offset: Offset(0, 5),
-              blurRadius: 0,
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: ZarColors.outlineBrown, size: 28),
-            const SizedBox(width: 8),
-            Text(
-              label,
-              style: const TextStyle(
-                color: ZarColors.outlineBrown,
-                fontSize: 17,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-          ],
-        ),
+        ],
       ),
     );
   }
 }
 
-class AshrafiBadge extends StatelessWidget {
-  final int amount;
-  final VoidCallback? onTap;
-
-  const AshrafiBadge({super.key, required this.amount, this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(24),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: ZarColors.bubbleCream,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: ZarColors.gold, width: 2.2),
-          boxShadow: const [
-            BoxShadow(color: Colors.black26, blurRadius: 5, offset: Offset(0, 2)),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.monetization_on_rounded, color: ZarColors.goldDeep, size: 19),
-            const SizedBox(width: 4),
-            Text(
-              toPersianDigits(amount),
-              style: const TextStyle(
-                color: ZarColors.outlineBrown,
-                fontWeight: FontWeight.w900,
-                fontSize: 14,
-              ),
-            ),
-            if (onTap != null) ...[
-              const SizedBox(width: 3),
-              const Icon(Icons.add_circle_rounded, color: ZarColors.tealMid, size: 17),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _TopPillButton extends StatelessWidget {
-  final IconData icon;
+class BronzeActionButton extends StatelessWidget {
   final String label;
+  final IconData icon;
   final VoidCallback onTap;
-  final bool highlight;
+  final bool isPrimary;
+  final double height;
 
-  const _TopPillButton({
-    required this.icon,
+  const BronzeActionButton({
+    super.key,
     required this.label,
+    required this.icon,
     required this.onTap,
-    this.highlight = false,
+    this.isPrimary = true,
+    this.height = 54,
   });
 
   @override
@@ -3322,22 +3757,36 @@ class _TopPillButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        width: double.infinity,
+        height: height,
         decoration: BoxDecoration(
-          color: highlight ? ZarColors.coral : ZarColors.tealDeep.withOpacity(0.85),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: isPrimary
+                ? [ZarColors.goldBright, ZarColors.gold]
+                : [ZarColors.bronzeLight, ZarColors.bronzeMid],
+          ),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: ZarColors.goldBright, width: 1.5),
+          border: Border.all(color: ZarColors.woodDark, width: 2),
+          boxShadow: [
+            BoxShadow(
+              color: isPrimary ? ZarColors.goldDark : ZarColors.bronzeDark,
+              offset: const Offset(0, 4),
+              blurRadius: 0,
+            ),
+          ],
         ),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.white, size: 16),
-            const SizedBox(width: 4),
+            Icon(icon, color: ZarColors.ink, size: 25),
+            const SizedBox(width: 8),
             Text(
               label,
               style: const TextStyle(
-                color: Colors.white,
-                fontSize: 11.5,
+                color: ZarColors.ink,
+                fontSize: 16,
                 fontWeight: FontWeight.w900,
               ),
             ),
@@ -3348,63 +3797,232 @@ class _TopPillButton extends StatelessWidget {
   }
 }
 
-class _SecondaryActionTile extends StatelessWidget {
+class _HomeBronzeTile extends StatelessWidget {
   final IconData icon;
   final String label;
-  final Color color;
   final VoidCallback onTap;
+  final bool highlightDot;
 
-  const _SecondaryActionTile({
+  const _HomeBronzeTile({
     required this.icon,
     required this.label,
-    required this.color,
     required this.onTap,
+    this.highlightDot = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        InkWell(
+          borderRadius: BorderRadius.circular(13),
+          onTap: onTap,
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [ZarColors.woodMid, ZarColors.woodDark],
+              ),
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: ZarColors.bronzeMid, width: 1.5),
+              boxShadow: const [
+                BoxShadow(color: Colors.black45, offset: Offset(0, 3), blurRadius: 4),
+              ],
+            ),
+            child: Column(
+              children: [
+                Icon(icon, color: ZarColors.goldBright, size: 22),
+                const SizedBox(height: 4),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: ZarColors.cardCream,
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (highlightDot)
+          Positioned(
+            top: -3,
+            right: -3,
+            child: Container(
+              width: 11,
+              height: 11,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: ZarColors.leafGreen,
+                border: Border.all(color: ZarColors.cardCream, width: 1.4),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _MiniWoodenBadgeButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool showDot;
+
+  const _MiniWoodenBadgeButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.showDot = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [ZarColors.woodMid, ZarColors.woodDark],
+              ),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: ZarColors.bronzeMid, width: 1.3),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: ZarColors.goldBright, size: 15),
+                const SizedBox(width: 4),
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: ZarColors.cardCream,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (showDot)
+          Positioned(
+            top: -3,
+            right: -3,
+            child: Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: ZarColors.leafGreen,
+                border: Border.all(color: ZarColors.cardCream, width: 1.2),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// دکمه‌های بزرگ برنزی گوشه‌های پایین (سمت راست: چرخش | سمت چپ: لامپ)
+class _CornerBronzeButton extends StatelessWidget {
+  final IconData icon;
+  final String subLabel;
+  final VoidCallback onTap;
+  final double turns;
+  final bool dimmed;
+
+  const _CornerBronzeButton({
+    required this.icon,
+    required this.subLabel,
+    required this.onTap,
+    this.turns = 0.0,
+    this.dimmed = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(14),
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
-        decoration: BoxDecoration(
-          color: ZarColors.tealDeep.withOpacity(0.84),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: color, width: 1.8),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color, size: 22),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-              ),
+      child: Opacity(
+        opacity: dimmed ? 0.62 : 1.0,
+        child: Container(
+          width: 78,
+          height: 54,
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [ZarColors.bronzeLight, ZarColors.bronzeMid, ZarColors.bronzeDark],
             ),
-          ],
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: ZarColors.woodFrame, width: 2.2),
+            boxShadow: const [
+              BoxShadow(color: Colors.black54, offset: Offset(0, 3), blurRadius: 5),
+            ],
+          ),
+          child: Container(
+            margin: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [ZarColors.woodLight, ZarColors.woodMid],
+              ),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: ZarColors.goldBright.withOpacity(0.55), width: 1),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AnimatedRotation(
+                  turns: turns,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOutBack,
+                  child: Icon(icon, color: ZarColors.cardCream, size: 24),
+                ),
+                Text(
+                  subLabel,
+                  style: const TextStyle(
+                    color: ZarColors.goldBright,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w900,
+                    height: 1.05,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-class _HintButton extends StatelessWidget {
+class _CompactHintTile extends StatelessWidget {
   final IconData icon;
-  final String label;
   final int cost;
   final bool canAfford;
   final bool active;
   final VoidCallback onTap;
 
-  const _HintButton({
+  const _CompactHintTile({
     required this.icon,
-    required this.label,
     required this.cost,
     required this.canAfford,
     this.active = false,
@@ -3414,101 +4032,50 @@ class _HintButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(15),
+      borderRadius: BorderRadius.circular(11),
       onTap: onTap,
       child: Opacity(
-        opacity: canAfford ? 1.0 : 0.62,
+        opacity: canAfford ? 1.0 : 0.56,
         child: Container(
-          width: 63,
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
+          width: 48,
+          height: 48,
           decoration: BoxDecoration(
-            color: active ? ZarColors.mint : ZarColors.bubbleCream,
-            borderRadius: BorderRadius.circular(15),
+            gradient: active
+                ? const LinearGradient(
+                    colors: [ZarColors.leafGreen, ZarColors.leafGreenDark],
+                  )
+                : const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [ZarColors.woodMid, ZarColors.woodDark],
+                  ),
+            borderRadius: BorderRadius.circular(11),
             border: Border.all(
-              color: active
-                  ? ZarColors.outlineBrown
-                  : canAfford
-                      ? ZarColors.gold
-                      : Colors.grey.shade400,
-              width: 2,
+              color: active ? ZarColors.cardCream : ZarColors.bronzeMid,
+              width: 1.5,
             ),
             boxShadow: const [
-              BoxShadow(color: Colors.black26, offset: Offset(0, 3), blurRadius: 1),
+              BoxShadow(color: Colors.black45, offset: Offset(0, 2), blurRadius: 3),
             ],
           ),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
                 canAfford ? icon : Icons.lock_rounded,
-                color: ZarColors.outlineBrown,
-                size: 20,
-              ),
-              const SizedBox(height: 1),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 10,
-                  color: ZarColors.outlineBrown,
-                  fontWeight: FontWeight.bold,
-                ),
+                color: ZarColors.cardCream,
+                size: 19,
               ),
               Text(
                 toPersianDigits(cost),
                 style: const TextStyle(
-                  fontSize: 11,
+                  color: ZarColors.goldBright,
+                  fontSize: 9.5,
                   fontWeight: FontWeight.w900,
-                  color: ZarColors.goldDeep,
                 ),
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FreeVideoMiniButton extends StatelessWidget {
-  final VoidCallback onTap;
-  const _FreeVideoMiniButton({required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(15),
-      onTap: onTap,
-      child: Container(
-        width: 63,
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-        decoration: BoxDecoration(
-          color: ZarColors.coral,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: ZarColors.outlineBrown, width: 2),
-          boxShadow: const [
-            BoxShadow(color: Colors.black26, offset: Offset(0, 3), blurRadius: 1),
-          ],
-        ),
-        child: const Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 20),
-            SizedBox(height: 1),
-            Text(
-              'رایگان',
-              style: TextStyle(fontSize: 10, color: Colors.white, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              '+۳۰',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w900,
-                color: ZarColors.goldBright,
-              ),
-            ),
-          ],
         ),
       ),
     );
