@@ -45,9 +45,8 @@ jobs:
             cp /tmp/vazir/fonts/ttf/Vazirmatn-Bold.ttf assets/fonts/
             cp /tmp/vazir/fonts/ttf/Vazirmatn-Black.ttf assets/fonts/
           fi
-          ls -lh assets/fonts/
 
-      - name: Generate Game Sound Effects and Music
+      - name: Generate All Game Sound Effects and Music
         run: |
           python3 - << 'EOF'
           import math, os, struct, wave
@@ -71,11 +70,11 @@ jobs:
               out = []
               for i in range(n):
                   t = i / SR
-                  env = min(1.0, t / 0.008) * math.exp(-decay * t)
+                  env = min(1.0, t / 0.007) * math.exp(-decay * t)
                   sig = (
                       math.sin(2 * math.pi * freq * t)
-                      + 0.35 * math.sin(2 * math.pi * freq * 2 * t) * math.exp(-4 * t)
-                      + 0.15 * math.sin(2 * math.pi * freq * 3 * t) * math.exp(-8 * t)
+                      + 0.32 * math.sin(2 * math.pi * freq * 2 * t) * math.exp(-4.5 * t)
+                      + 0.14 * math.sin(2 * math.pi * freq * 3 * t) * math.exp(-8.5 * t)
                   )
                   out.append(sig * env * vol)
               return out
@@ -93,42 +92,74 @@ jobs:
                   buf = [x * (0.92 / peak) for x in buf]
               return buf
 
-          # نت‌های پلکانی شاد هنگام کشیدن انگشت روی حروف
+          # ۱. نت‌های پلکانی چوبی هنگام کشیدن حروف
           scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66]
           for idx, f in enumerate(scale):
-              save_wav(f"assets/sounds/note_{idx}.wav", pluck(f, 0.22, vol=0.45, decay=11.0))
+              save_wav(f"assets/sounds/note_{idx}.wav", pluck(f, 0.20, vol=0.46, decay=12.0))
 
-          # صدای کلیک نرم دکمه‌ها
-          save_wav("assets/sounds/click.wav", pluck(720.0, 0.07, vol=0.35, decay=38.0))
+          # ۲. کلیک نرم چوبی برای دکمه‌ها
+          save_wav("assets/sounds/click.wav", pluck(680.0, 0.065, vol=0.38, decay=42.0))
 
-          # صدای کشف کلمه درست
+          # ۳. صدای چرخش و جابه‌جایی حروف (Shuffle)
+          save_wav("assets/sounds/shuffle.wav", mix_notes([
+              (0.00, 440.0, 0.09, 0.34, 24.0),
+              (0.045, 554.37, 0.09, 0.36, 24.0),
+              (0.09, 659.25, 0.12, 0.38, 20.0),
+          ], 0.24))
+
+          # ۴. صدای تیک‌تیک گردونه شانس
+          save_wav("assets/sounds/tick.wav", pluck(1150.0, 0.045, vol=0.40, decay=65.0))
+
+          # ۵. صدای افتادن روی پوچ
+          save_wav("assets/sounds/pooch.wav", mix_notes([
+              (0.00, 330.0, 0.22, 0.40, 10.0),
+              (0.16, 261.63, 0.24, 0.40, 9.0),
+              (0.32, 196.0, 0.36, 0.42, 6.5),
+          ], 0.72))
+
+          # ۶. صدای استفاده از لامپ و ذره‌بین
+          save_wav("assets/sounds/hint.wav", mix_notes([
+              (0.00, 880.0, 0.20, 0.38, 10.0),
+              (0.09, 1318.51, 0.34, 0.42, 7.5),
+          ], 0.46))
+
+          # ۷. صدای بمب و کلید طلایی
+          save_wav("assets/sounds/magic.wav", mix_notes([
+              (0.00, 523.25, 0.22, 0.36, 9.0),
+              (0.06, 659.25, 0.24, 0.38, 8.5),
+              (0.12, 783.99, 0.28, 0.40, 8.0),
+              (0.18, 1046.50, 0.35, 0.44, 6.5),
+              (0.25, 1318.51, 0.42, 0.45, 5.5),
+          ], 0.72))
+
+          # ۸. صدای کشف کلمه درست
           save_wav("assets/sounds/word_ok.wav", mix_notes([
-              (0.00, 523.25, 0.25, 0.42, 7.0),
-              (0.07, 659.25, 0.28, 0.42, 7.0),
-              (0.14, 783.99, 0.32, 0.45, 6.0),
-              (0.22, 1046.50, 0.42, 0.48, 5.0),
+              (0.00, 523.25, 0.24, 0.40, 7.5),
+              (0.07, 659.25, 0.26, 0.42, 7.0),
+              (0.14, 783.99, 0.30, 0.44, 6.5),
+              (0.22, 1046.50, 0.42, 0.46, 5.0),
           ], 0.68))
 
-          # صدای کلمه اضافه
+          # ۹. صدای کلمه اضافه
           save_wav("assets/sounds/extra_word.wav", mix_notes([
-              (0.00, 783.99, 0.22, 0.38, 8.0),
-              (0.08, 987.77, 0.24, 0.40, 8.0),
-              (0.16, 1318.51, 0.35, 0.42, 6.0),
-          ], 0.55))
+              (0.00, 783.99, 0.20, 0.38, 8.5),
+              (0.08, 987.77, 0.22, 0.40, 8.0),
+              (0.16, 1318.51, 0.34, 0.42, 6.5),
+          ], 0.54))
 
-          # صدای خطای نرم
+          # ۱۰. صدای خطای نرم
           save_wav("assets/sounds/word_bad.wav", mix_notes([
-              (0.00, 220.0, 0.16, 0.35, 16.0),
-              (0.09, 175.0, 0.20, 0.35, 14.0),
-          ], 0.32))
+              (0.00, 215.0, 0.14, 0.34, 18.0),
+              (0.08, 170.0, 0.18, 0.34, 15.0),
+          ], 0.30))
 
-          # صدای سکه اشرفی
+          # ۱۱. صدای سکه اشرفی
           save_wav("assets/sounds/coin.wav", mix_notes([
-              (0.00, 1174.66, 0.15, 0.38, 12.0),
-              (0.08, 1567.98, 0.36, 0.42, 7.0),
-          ], 0.48))
+              (0.00, 1174.66, 0.14, 0.38, 12.0),
+              (0.08, 1567.98, 0.34, 0.42, 7.5),
+          ], 0.46))
 
-          # صدای جشن برد مرحله
+          # ۱۲. صدای جشن برد مرحله
           save_wav("assets/sounds/win.wav", mix_notes([
               (0.00, 523.25, 0.28, 0.35, 5.0),
               (0.00, 659.25, 0.28, 0.28, 5.0),
@@ -139,7 +170,7 @@ jobs:
               (0.42, 659.25, 0.65, 0.25, 3.2),
           ], 1.15))
 
-          # موزیک ملایم و آرامش‌بخش پس‌زمینه (لوپ ۱۶ ثانیه‌ای سبک سنتور/چنگ)
+          # ۱۳. موزیک آرامش‌بخش پس‌زمینه (لوپ ۱۶ ثانیه‌ای)
           melody = [
               (0.0, 392.00), (0.5, 493.88), (1.0, 587.33), (1.5, 523.25),
               (2.0, 493.88), (2.5, 440.00), (3.0, 392.00), (3.5, 440.00),
@@ -156,9 +187,9 @@ jobs:
           ]
           bgm_events = []
           for t, f in melody:
-              bgm_events.append((t, f, 0.75, 0.14, 4.2))
+              bgm_events.append((t, f, 0.75, 0.13, 4.2))
           for t, f in bass:
-              bgm_events.append((t, f, 1.85, 0.12, 2.0))
+              bgm_events.append((t, f, 1.85, 0.11, 2.0))
           save_wav("assets/sounds/bgm.wav", mix_notes(bgm_events, 16.0))
           print("Generated sounds:", sorted(os.listdir("assets/sounds")))
           EOF
