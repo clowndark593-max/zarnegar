@@ -1,7 +1,7 @@
 name: zarnegar
 description: بازی کلمات فارسی زرنگار
 publish_to: 'none'
-version: 1.2.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -16,3 +16,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/audio/
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Vazirmatn-Black.ttf
+          weight: 900
