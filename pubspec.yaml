@@ -1,7 +1,7 @@
 name: zarnegar
-description: بازی کلمات فارسی زرنگار - دیوان کهن و تذهیب
+description: بازی کلمات فارسی زرنگار
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.2.0+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   shared_preferences: ^2.3.2
+  audioplayers: ^5.2.1
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/audio/
