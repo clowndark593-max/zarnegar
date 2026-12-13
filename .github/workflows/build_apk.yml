@@ -31,17 +31,149 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           yes | "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Download Persian Font (Vazirmatn)
+        run: |
+          mkdir -p assets/fonts
+          BASE="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf"
+          curl -fSL "$BASE/Vazirmatn-Regular.ttf" -o assets/fonts/Vazirmatn-Regular.ttf || true
+          curl -fSL "$BASE/Vazirmatn-Bold.ttf" -o assets/fonts/Vazirmatn-Bold.ttf || true
+          curl -fSL "$BASE/Vazirmatn-Black.ttf" -o assets/fonts/Vazirmatn-Black.ttf || true
+          if [ ! -s assets/fonts/Vazirmatn-Regular.ttf ] || [ ! -s assets/fonts/Vazirmatn-Bold.ttf ] || [ ! -s assets/fonts/Vazirmatn-Black.ttf ]; then
+            curl -fSL "https://github.com/rastikerdar/vazirmatn/releases/download/v33.003/vazirmatn-v33.003.zip" -o /tmp/vazir.zip
+            unzip -o /tmp/vazir.zip -d /tmp/vazir
+            cp /tmp/vazir/fonts/ttf/Vazirmatn-Regular.ttf assets/fonts/
+            cp /tmp/vazir/fonts/ttf/Vazirmatn-Bold.ttf assets/fonts/
+            cp /tmp/vazir/fonts/ttf/Vazirmatn-Black.ttf assets/fonts/
+          fi
+          ls -lh assets/fonts/
+
+      - name: Generate Game Sound Effects and Music
+        run: |
+          python3 - << 'EOF'
+          import math, os, struct, wave
+
+          os.makedirs("assets/sounds", exist_ok=True)
+          SR = 22050
+
+          def save_wav(path, samples):
+              with wave.open(path, "w") as w:
+                  w.setnchannels(1)
+                  w.setsampwidth(2)
+                  w.setframerate(SR)
+                  data = bytearray()
+                  for s in samples:
+                      v = max(-1.0, min(1.0, s))
+                      data.extend(struct.pack("<h", int(v * 32767)))
+                  w.writeframes(data)
+
+          def pluck(freq, dur, vol=0.45, decay=7.5):
+              n = int(SR * dur)
+              out = []
+              for i in range(n):
+                  t = i / SR
+                  env = min(1.0, t / 0.008) * math.exp(-decay * t)
+                  sig = (
+                      math.sin(2 * math.pi * freq * t)
+                      + 0.35 * math.sin(2 * math.pi * freq * 2 * t) * math.exp(-4 * t)
+                      + 0.15 * math.sin(2 * math.pi * freq * 3 * t) * math.exp(-8 * t)
+                  )
+                  out.append(sig * env * vol)
+              return out
+
+          def mix_notes(events, total_dur):
+              buf = [0.0] * int(SR * total_dur)
+              for start, freq, dur, vol, decay in events:
+                  tone = pluck(freq, dur, vol, decay)
+                  offset = int(start * SR)
+                  for i, v in enumerate(tone):
+                      if offset + i < len(buf):
+                          buf[offset + i] += v
+              peak = max((abs(x) for x in buf), default=1.0)
+              if peak > 0.92:
+                  buf = [x * (0.92 / peak) for x in buf]
+              return buf
+
+          # نت‌های پلکانی شاد هنگام کشیدن انگشت روی حروف
+          scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66]
+          for idx, f in enumerate(scale):
+              save_wav(f"assets/sounds/note_{idx}.wav", pluck(f, 0.22, vol=0.45, decay=11.0))
+
+          # صدای کلیک نرم دکمه‌ها
+          save_wav("assets/sounds/click.wav", pluck(720.0, 0.07, vol=0.35, decay=38.0))
+
+          # صدای کشف کلمه درست
+          save_wav("assets/sounds/word_ok.wav", mix_notes([
+              (0.00, 523.25, 0.25, 0.42, 7.0),
+              (0.07, 659.25, 0.28, 0.42, 7.0),
+              (0.14, 783.99, 0.32, 0.45, 6.0),
+              (0.22, 1046.50, 0.42, 0.48, 5.0),
+          ], 0.68))
+
+          # صدای کلمه اضافه
+          save_wav("assets/sounds/extra_word.wav", mix_notes([
+              (0.00, 783.99, 0.22, 0.38, 8.0),
+              (0.08, 987.77, 0.24, 0.40, 8.0),
+              (0.16, 1318.51, 0.35, 0.42, 6.0),
+          ], 0.55))
+
+          # صدای خطای نرم
+          save_wav("assets/sounds/word_bad.wav", mix_notes([
+              (0.00, 220.0, 0.16, 0.35, 16.0),
+              (0.09, 175.0, 0.20, 0.35, 14.0),
+          ], 0.32))
+
+          # صدای سکه اشرفی
+          save_wav("assets/sounds/coin.wav", mix_notes([
+              (0.00, 1174.66, 0.15, 0.38, 12.0),
+              (0.08, 1567.98, 0.36, 0.42, 7.0),
+          ], 0.48))
+
+          # صدای جشن برد مرحله
+          save_wav("assets/sounds/win.wav", mix_notes([
+              (0.00, 523.25, 0.28, 0.35, 5.0),
+              (0.00, 659.25, 0.28, 0.28, 5.0),
+              (0.14, 659.25, 0.28, 0.35, 5.0),
+              (0.28, 783.99, 0.30, 0.38, 5.0),
+              (0.42, 1046.50, 0.65, 0.45, 3.2),
+              (0.42, 783.99, 0.65, 0.28, 3.2),
+              (0.42, 659.25, 0.65, 0.25, 3.2),
+          ], 1.15))
+
+          # موزیک ملایم و آرامش‌بخش پس‌زمینه (لوپ ۱۶ ثانیه‌ای سبک سنتور/چنگ)
+          melody = [
+              (0.0, 392.00), (0.5, 493.88), (1.0, 587.33), (1.5, 523.25),
+              (2.0, 493.88), (2.5, 440.00), (3.0, 392.00), (3.5, 440.00),
+              (4.0, 329.63), (4.5, 392.00), (5.0, 493.88), (5.5, 440.00),
+              (6.0, 392.00), (6.5, 349.23), (7.0, 329.63), (7.5, 392.00),
+              (8.0, 523.25), (8.5, 587.33), (9.0, 659.25), (9.5, 587.33),
+              (10.0, 523.25), (10.5, 493.88), (11.0, 440.00), (11.5, 493.88),
+              (12.0, 392.00), (12.5, 440.00), (13.0, 493.88), (13.5, 440.00),
+              (14.0, 392.00), (14.5, 329.63), (15.0, 293.66), (15.5, 349.23),
+          ]
+          bass = [
+              (0.0, 196.00), (2.0, 196.00), (4.0, 164.81), (6.0, 164.81),
+              (8.0, 261.63), (10.0, 220.00), (12.0, 196.00), (14.0, 146.83),
+          ]
+          bgm_events = []
+          for t, f in melody:
+              bgm_events.append((t, f, 0.75, 0.14, 4.2))
+          for t, f in bass:
+              bgm_events.append((t, f, 1.85, 0.12, 2.0))
+          save_wav("assets/sounds/bgm.wav", mix_notes(bgm_events, 16.0))
+          print("Generated sounds:", sorted(os.listdir("assets/sounds")))
+          EOF
+
       - name: Generate Android project structure
         run: flutter create . --project-name zarnegar --org com.zarnegar.game --platforms android
 
       - name: Set Persian app label
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p, encoding="utf-8").read()
-          s = s.replace("android:label=\"zarnegar\"", "android:label=\"زرنگار\"")
+          s = s.replace('android:label="zarnegar"', 'android:label="زرنگار"')
           open(p, "w", encoding="utf-8").write(s)
-          '
+          EOF
 
       - name: Apply custom app icon
         run: |
@@ -49,7 +181,7 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq python3-pil
           fi
-          python3 -c '
+          python3 - << 'EOF'
           import glob, os, shutil
           from PIL import Image, ImageOps
           imgs = []
@@ -59,18 +191,24 @@ jobs:
               shutil.rmtree("android/app/src/main/res/mipmap-anydpi-v26", ignore_errors=True)
               icon_path = sorted(imgs)[0]
               img = Image.open(icon_path).convert("RGBA")
-              sizes = {"mipmap-mdpi": 48, "mipmap-hdpi": 72, "mipmap-xhdpi": 96, "mipmap-xxhdpi": 144, "mipmap-xxxhdpi": 192}
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192,
+              }
               for folder, size in sizes.items():
                   out_dir = "android/app/src/main/res/" + folder
                   os.makedirs(out_dir, exist_ok=True)
                   ImageOps.fit(img, (size, size)).save(out_dir + "/ic_launcher.png", "PNG")
               print("Icon applied:", icon_path)
-          '
+          EOF
 
       - name: Configure Gradle for all plugins
         run: |
           echo "kotlin.jvm.target.validation.mode=ignore" >> android/gradle.properties
-          python3 -c '
+          python3 - << 'EOF'
           p = "android/build.gradle"
           s = open(p).read()
           fix = """
@@ -93,7 +231,7 @@ jobs:
           """
           s = s.replace("subprojects {", fix + "\nsubprojects {", 1)
           open(p, "w").write(s)
-          '
+          EOF
 
       - name: Install dependencies
         run: flutter pub get
